@@ -1,134 +1,103 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useApp } from '../context/AppContext';
-import { getOptimizedImageUrl } from '../services/cloudinary';
-import { X, Sparkles, Coffee, CheckCircle2, AlertCircle, MapPin } from 'lucide-react';
+import { X } from 'lucide-react';
 
 export const ItemDetailModal: React.FC = () => {
-  const { selectedDishModal, setSelectedDishModal, categories, businessSettings } = useApp();
+  const { selectedDishModal, setSelectedDishModal, categories, businessSettings, t } = useApp();
+
+  useEffect(() => {
+    if (!selectedDishModal) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedDishModal(null);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [selectedDishModal, setSelectedDishModal]);
 
   if (!selectedDishModal) return null;
 
-  const categoryName =
+  const fallbackCat =
     categories.find((c) => c.id === selectedDishModal.category)?.name || selectedDishModal.category;
+  const categoryName = t.menu.categoryNames[selectedDishModal.category] || fallbackCat;
+  const description =
+    t.menu.itemDescriptions[selectedDishModal.id] || selectedDishModal.description;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-      {/* Backdrop click */}
-      <div
-        className="fixed inset-0"
-        onClick={() => setSelectedDishModal(null)}
-      />
+    <div
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dish-modal-title"
+    >
+      <div className="fixed inset-0" onClick={() => setSelectedDishModal(null)} />
 
-      {/* Modal Dialog */}
-      <div className="relative bg-white rounded-3xl overflow-hidden max-w-xl w-full shadow-2xl border border-[#E8D5C4] z-10 animate-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]">
-        {/* Close Button */}
+      <div className="relative bg-[#141310] rounded-xl overflow-hidden max-w-lg w-full shadow-2xl border border-[#E8CF8A]/45 gold-glow z-10 flex flex-col max-h-[90vh]">
         <button
+          type="button"
           onClick={() => setSelectedDishModal(null)}
-          className="absolute top-4 right-4 z-20 bg-white/90 backdrop-blur-md text-[#2B1E16] hover:bg-white p-2.5 rounded-full shadow-md transition-colors"
-          aria-label="Close details"
+          className="absolute top-4 end-4 z-20 bg-[#1C1A15] text-[#F5E2AC] hover:bg-[#27241D] p-2 rounded-md border border-[#E8CF8A]/30 transition-colors cursor-pointer"
+          aria-label={t.modal.closeAria}
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
-        {/* Modal Image or Header */}
-        {selectedDishModal.imageUrl ? (
-          <div className="relative aspect-[16/10] w-full bg-stone-100 overflow-hidden shrink-0">
+        {selectedDishModal.imageUrl && (
+          <div className="aspect-[16/10] w-full bg-[#090909] overflow-hidden shrink-0 border-b border-[#27241D]">
             <img
               src={selectedDishModal.imageUrl}
               alt={selectedDishModal.name}
+              referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-            
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
-              <span className="text-xs uppercase font-bold tracking-wider px-3 py-1 bg-[#2B1E16]/80 backdrop-blur-md rounded-full border border-white/20">
-                {categoryName}
-              </span>
-              {selectedDishModal.isFeatured && (
-                <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 bg-[#C59B6D] text-[#2B1E16] rounded-full flex items-center gap-1">
-                  <Sparkles className="w-3 h-3" /> Featured
-                </span>
-              )}
-            </div>
-          </div>
-        ) : (
-          <div className="p-6 bg-[#FAF7F2] border-b border-[#E8D5C4] flex items-center justify-between">
-            <div className="w-12 h-12 rounded-2xl bg-white border border-[#E8D5C4] text-[#C59B6D] flex items-center justify-center">
-              <Coffee className="w-6 h-6" />
-            </div>
-            <span className="text-xs uppercase font-bold tracking-wider px-3 py-1 bg-white rounded-full border border-[#E8D5C4] text-stone-600">
-              {categoryName}
-            </span>
           </div>
         )}
 
-        {/* Modal Body */}
-        <div className="p-6 sm:p-8 overflow-y-auto text-left space-y-4">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#2B1E16]">
+        <div className="p-6 sm:p-8 overflow-y-auto text-start space-y-5">
+          <div className="pe-8">
+            <p className="text-xs font-medium text-[#E8CF8A]">{categoryName}</p>
+            <div className="mt-2 flex items-baseline justify-between gap-4">
+              <h3
+                id="dish-modal-title"
+                className="font-serif text-3xl font-semibold text-[#F4EFE3] leading-tight"
+              >
                 {selectedDishModal.name}
               </h3>
-              <p className="text-xs text-[#C59B6D] font-semibold uppercase tracking-wider mt-1">
-                Yours Brunch and Cafe • Salé El Jadida
-              </p>
-            </div>
-
-            <div className="text-right shrink-0">
-              {selectedDishModal.priceMAD ? (
-                <span className="text-2xl font-bold text-[#2B1E16]">
-                  {selectedDishModal.priceMAD} <span className="text-sm font-semibold text-stone-500">DH</span>
-                </span>
-              ) : (
-                <span className="text-xs font-medium text-stone-600 bg-stone-100 px-3 py-1.5 rounded-lg">
-                  Price at café
-                </span>
-              )}
-            </div>
-          </div>
-
-          <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
-            {selectedDishModal.description}
-          </p>
-
-          {/* Availability Status */}
-          <div className="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E8D5C4] flex items-center justify-between text-xs">
-            <div className="flex items-center gap-2">
-              {selectedDishModal.isAvailable ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              ) : (
-                <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
-              )}
-              <span className="font-semibold text-[#2B1E16]">
-                {selectedDishModal.isAvailable ? 'Available for Dine-in Today' : 'Temporarily Unavailable'}
+              <span
+                dir="ltr"
+                className="text-xl font-semibold text-[#F5E2AC] gold-text-glow tabular-nums whitespace-nowrap shrink-0"
+              >
+                {selectedDishModal.priceMAD !== null
+                  ? `${selectedDishModal.priceMAD} DH`
+                  : t.menu.askServer}
               </span>
             </div>
-            <span className="text-stone-500">Freshly prepared on order</span>
           </div>
 
-          {/* Table Ordering Note */}
-          <div className="pt-2 text-xs text-stone-500 border-t border-[#E8D5C4]/60 space-y-1">
-            <p className="flex items-center gap-1.5 font-medium text-[#2B1E16]">
-              <Coffee className="w-3.5 h-3.5 text-[#C59B6D]" />
-              <span>How to order:</span>
-            </p>
-            <p>
-              Please let your barista or server know your dish choice when seated. You can also call us at{' '}
-              <a href={`tel:${businessSettings.telephone || '+212537536666'}`} className="font-bold text-[#2B1E16] underline">
-                {businessSettings.telephone || '+212 537-536666'}
-              </a>{' '}
-              for daily special inquiries.
-            </p>
+          <p className="text-sm sm:text-[15px] text-[#B5AD9B] leading-relaxed">
+            {description}
+          </p>
+
+          <div className="pt-4 border-t border-[#27241D] flex items-center justify-between text-xs text-[#B5AD9B]">
+            <span>
+              {selectedDishModal.isAvailable ? t.modal.preparedFresh : t.modal.unavailable}
+            </span>
+            <a
+              href={`tel:${(businessSettings.telephone || '+212537536666').replace(/[^0-9+]/g, '')}`}
+              dir="ltr"
+              className="font-medium text-[#F5E2AC] hover:underline tabular-nums"
+            >
+              {businessSettings.telephone || '+212 537-536666'}
+            </a>
           </div>
         </div>
 
-        {/* Modal Footer */}
-        <div className="p-4 bg-stone-50 border-t border-[#E8D5C4] flex items-center justify-end">
+        <div className="px-6 py-4 bg-[#0D0D0B] border-t border-[#27241D] flex justify-end">
           <button
+            type="button"
             onClick={() => setSelectedDishModal(null)}
-            className="px-6 py-2.5 rounded-full bg-[#2B1E16] text-[#FAF7F2] hover:bg-[#4A3326] text-xs sm:text-sm font-semibold transition-colors"
+            className="px-5 py-2.5 bg-[#E8CF8A] hover:bg-[#F5E2AC] text-[#090909] text-xs font-semibold rounded-md transition-colors cursor-pointer"
           >
-            Close
+            {t.modal.close}
           </button>
         </div>
       </div>

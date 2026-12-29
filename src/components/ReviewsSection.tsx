@@ -1,23 +1,13 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
-import { Star, MessageSquareQuote, ExternalLink, Coffee, Heart, CheckCircle } from 'lucide-react';
-import { motion } from 'motion/react';
+import { ArrowUpRight, Star } from 'lucide-react';
+import { Scroll3DReveal } from './Scroll3D';
 
 export const ReviewsSection: React.FC = () => {
-  const { businessSettings } = useApp();
-
-  const themes = [
-    { label: 'Cozy Atmosphere', icon: Coffee },
-    { label: 'Kind Staff', icon: Heart },
-    { label: 'Outdoor Terrace', icon: Star },
-    { label: 'Pleasant Decoration', icon: Star },
-    { label: 'Breakfast & Brunch Plates', icon: Coffee },
-    { label: 'Generous Portions & Fair Value', icon: CheckCircle },
-  ];
+  const { businessSettings, t } = useApp();
 
   const rating = businessSettings.rating || 3.7;
   const reviewCount = businessSettings.reviewCount || 122;
-
   const fullStars = Math.floor(rating);
   const remainder = rating - fullStars;
 
@@ -26,120 +16,84 @@ export const ReviewsSection: React.FC = () => {
     'https://www.google.com/maps/search/?api=1&query=Yours+Brunch+and+Cafe';
 
   return (
-    <section id="reviews" className="py-20 bg-white border-y border-[#E8D5C4]/60 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-2xl mx-auto mb-14"
-        >
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF7F2] border border-[#E8D5C4] text-xs font-semibold uppercase tracking-[0.2em] text-[#C59B6D] mb-3 shadow-xs">
-            <MessageSquareQuote className="w-3.5 h-3.5" />
-            <span>Community Feedback</span>
-          </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2B1E16] tracking-tight">
-            Guest Experiences & Rating
-          </h2>
-          <p className="text-base sm:text-lg text-stone-600 mt-3 font-normal leading-relaxed">
-            Transparent feedback from our visitors in Salé El Jadida, shared on Google Maps.
-          </p>
-        </motion.div>
+    <section
+      id="reviews"
+      className="py-20 lg:py-28 bg-[#121210] text-[#F4EFE3] border-b border-[#27241D] relative overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute top-0 left-1/3 w-[520px] h-[260px] pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(245, 226, 172, 0.1) 0%, rgba(18, 18, 16, 0) 72%)',
+        }}
+      />
 
-        {/* Rating Hero Card */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 25 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-[#FAF7F2] rounded-3xl p-8 sm:p-12 border border-[#E8D5C4] shadow-xs max-w-4xl mx-auto mb-8 hover:shadow-lg transition-shadow"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center text-left">
-            
-            {/* Big Score */}
-            <div className="md:col-span-5 text-center md:text-left border-b md:border-b-0 md:border-r border-[#E8D5C4] pb-6 md:pb-0 md:pr-8">
-              <span className="font-serif text-6xl sm:text-7xl font-bold text-[#2B1E16] block tracking-tight">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
+        <Scroll3DReveal className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start text-start">
+          {/* Left Column: Glowing Light-Gold Quantitative Rating */}
+          <div className="lg:col-span-4 lg:border-e lg:border-[#27241D] lg:pe-10">
+            <p className="text-xs font-medium tracking-wide text-[#E8CF8A]">
+              {t.reviews.label}
+            </p>
+            <div dir="ltr" className="mt-4 flex items-baseline gap-2">
+              <span className="font-serif text-6xl sm:text-7xl font-medium tracking-tight tabular-nums text-[#F5E2AC] gold-text-glow">
                 {rating.toFixed(1)}
               </span>
-              
-              {/* Star graphics */}
-              <div className="flex items-center justify-center md:justify-start gap-1 text-amber-500 my-2">
-                {[1, 2, 3, 4, 5].map((s) => (
-                  <Star
-                    key={s}
-                    className={`w-6 h-6 ${
-                      s <= fullStars
-                        ? 'fill-amber-400 text-amber-500'
-                        : s === fullStars + 1 && remainder >= 0.5
-                        ? 'fill-amber-400/60 text-amber-500'
-                        : 'text-stone-300'
-                    }`}
-                  />
-                ))}
-              </div>
-
-              <p className="text-sm font-semibold text-[#2B1E16]">
-                Overall Google Rating
-              </p>
-              <p className="text-xs text-stone-500 mt-0.5">
-                Based on {reviewCount} customer reviews on Google Maps
-              </p>
+              <span className="text-lg text-[#B5AD9B] tabular-nums">/ 5.0</span>
             </div>
 
-            {/* Reported Themes & Quotations */}
-            <div className="md:col-span-7 space-y-4">
-              <h3 className="font-serif text-lg font-bold text-[#2B1E16]">
-                Frequently Mentioned by Guests
-              </h3>
-              
-              {/* Themes grid */}
-              <div className="flex flex-wrap gap-2">
-                {themes.map((t, idx) => (
-                  <span
-                    key={idx}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white rounded-xl text-xs font-semibold text-[#4A3326] border border-[#E8D5C4] shadow-xs"
-                  >
-                    <t.icon className="w-3.5 h-3.5 text-[#C59B6D]" />
-                    {t.label}
-                  </span>
-                ))}
-              </div>
-
-              {/* Verified Reviewer Quotation Excerpt */}
-              <div className="p-4 rounded-2xl bg-white border border-[#E8D5C4]/80 text-stone-700 text-xs sm:text-sm italic leading-relaxed mt-4">
-                <span className="text-[#C59B6D] font-serif text-xl not-italic font-bold mr-1">“</span>
-                Generous portions and reasonable prices, accompanied by a cozy atmosphere and kind staff.
-                <span className="text-[#C59B6D] font-serif text-xl not-italic font-bold ml-1">”</span>
-                <p className="not-italic text-[11px] text-stone-400 mt-1 font-medium">
-                  — Verified Google Review Excerpt
-                </p>
-              </div>
-
-              {/* Google Reviews Link */}
-              <div className="pt-2">
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#2B1E16] hover:text-[#C59B6D] transition-colors group cursor-pointer"
-                >
-                  <span className="group-hover:underline">Read all {reviewCount} reviews for Yours Brunch and Cafe on Google Maps</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-[#C59B6D]" />
-                </a>
-              </div>
+            <div className="flex items-center gap-1 mt-3 text-[#E8CF8A]" aria-label={`${rating} out of 5 stars`}>
+              {[1, 2, 3, 4, 5].map((s) => (
+                <Star
+                  key={s}
+                  className={`w-4 h-4 ${
+                    s <= fullStars
+                      ? 'fill-[#E8CF8A] text-[#E8CF8A]'
+                      : s === fullStars + 1 && remainder >= 0.5
+                      ? 'fill-[#E8CF8A]/60 text-[#E8CF8A]'
+                      : 'text-[#3A352A]'
+                  }`}
+                />
+              ))}
             </div>
 
+            <p className="mt-3 text-sm text-[#B5AD9B] tabular-nums">
+              {t.reviews.basedOnPrefix} {reviewCount} {t.reviews.basedOnSuffix}
+            </p>
+
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-[#F5E2AC] border-b border-[#E8CF8A]/50 hover:border-[#F5E2AC] pb-1 transition-colors"
+            >
+              <span>
+                {t.reviews.readAllPrefix} {reviewCount} {t.reviews.readAllSuffix}
+              </span>
+              <ArrowUpRight className="w-4 h-4 shrink-0" />
+            </a>
           </div>
-        </motion.div>
 
-        {/* Public Note */}
-        <p className="text-center text-xs text-stone-400 max-w-xl mx-auto">
-          All ratings reflect verified public Google reviews from guests visiting Yours Brunch and Cafe in Salé El Jadida.
-        </p>
+          {/* Right Column: Verified Quote & All Guest Themes */}
+          <div className="lg:col-span-8 space-y-8">
+            <blockquote
+              className="font-serif font-normal italic text-[#F4EFE3] leading-[1.35] text-balance"
+              style={{ fontSize: 'clamp(1.65rem, 2.8vw, 2.45rem)' }}
+            >
+              {t.reviews.quote}
+            </blockquote>
 
+            <div className="pt-6 border-t border-[#27241D] space-y-3">
+              <p className="text-xs font-medium tracking-wide text-[#E8CF8A]">
+                {t.reviews.mentionedBy}
+              </p>
+              <p className="text-sm text-[#B5AD9B] leading-relaxed">
+                {t.reviews.themes.join(' · ')}
+              </p>
+            </div>
+          </div>
+        </Scroll3DReveal>
       </div>
     </section>
   );

@@ -23,6 +23,7 @@ import {
   auth,
 } from '../services/firebase';
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut as fbSignOut, User } from 'firebase/auth';
+import { Language, TRANSLATIONS, TranslationDictionary } from '../i18n/translations';
 
 interface AppContextType {
   businessSettings: BusinessSettings;
@@ -49,11 +50,15 @@ interface AppContextType {
   saveGalleryItem: (img: GalleryImage) => Promise<void>;
   deleteGalleryItem: (id: string) => Promise<void>;
   refreshAllData: () => Promise<void>;
+  language: Language;
+  setLanguage: (lang: Language) => void;
+  t: TranslationDictionary;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 const DEMO_ADMIN_KEY = 'yours_brunch_admin_session';
+const LANGUAGE_KEY = 'yours_brunch_language';
 
 export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [businessSettings, setBusinessSettings] = useState<BusinessSettings | null>(null);
@@ -68,6 +73,28 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   // View state: support /admin, #admin, and query param
   const [currentView, setCurrentView] = useState<'public' | 'admin'>('public');
+
+  // Language state: English, French, Arabic
+  const [language, setLanguageState] = useState<Language>(() => {
+    if (typeof window === 'undefined') return 'en';
+    const saved = localStorage.getItem(LANGUAGE_KEY);
+    if (saved === 'en' || saved === 'fr' || saved === 'ar') return saved;
+    return 'en';
+  });
+
+  const setLanguage = (lang: Language) => {
+    setLanguageState(lang);
+    try {
+      localStorage.setItem(LANGUAGE_KEY, lang);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  }, [language]);
 
   // Modals
   const [selectedDishModal, setSelectedDishModal] = useState<MenuItem | null>(null);
@@ -287,6 +314,9 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         saveGalleryItem,
         deleteGalleryItem,
         refreshAllData,
+        language,
+        setLanguage,
+        t: TRANSLATIONS[language],
       }}
     >
       {children}

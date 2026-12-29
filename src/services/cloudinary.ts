@@ -22,7 +22,7 @@ export function getOptimizedImageUrl(
   options: ImageTransformOptions = {}
 ): string {
   if (!url) {
-    return 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80';
+    return '';
   }
 
   const { width = 800, height, crop = 'fill', quality = 'auto', format = 'auto' } = options;
