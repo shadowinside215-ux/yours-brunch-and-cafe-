@@ -15,22 +15,22 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#090909] text-[#F4EFE3] py-14 lg:py-20">
+    <footer className="bg-[#130C08] text-[#FAF4EB] py-14 lg:py-20">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        {/* Single Official Instagram Feature at the Bottom of the Website */}
-        <div className="mb-12 rounded-2xl bg-[#121210] border border-[#E8CF8A]/40 gold-glow p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 text-start">
+        {/* Official Instagram Feature at Bottom of Website */}
+        <div className="mb-12 rounded-2xl bg-[#1E140E] border border-[#D4AF6A]/30 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 text-start shadow-[0_20px_50px_-18px_rgba(0,0,0,0.65)]">
           <div className="flex items-start sm:items-center gap-4">
-            <div className="h-12 w-12 rounded-xl bg-[#171613] border border-[#E8CF8A]/50 flex items-center justify-center shrink-0 gold-glow-soft">
-              <Instagram className="w-6 h-6 text-[#F5E2AC]" />
+            <div className="h-12 w-12 rounded-xl bg-[#2A1C14] border border-[#D4AF6A]/45 flex items-center justify-center shrink-0">
+              <Instagram className="w-6 h-6 text-[#E8CF9C]" />
             </div>
             <div>
-              <p className="text-xs font-medium tracking-wide text-[#E8CF8A]">
+              <p className="text-xs font-semibold tracking-wide text-[#D4AF6A]">
                 {t.footer.instagramEyebrow}
               </p>
-              <p dir="ltr" className="font-serif text-2xl font-semibold text-[#F5E2AC] gold-text-glow mt-0.5 text-start">
+              <p dir="ltr" className="font-serif text-2xl font-semibold text-[#FAF4EB] mt-0.5 text-start">
                 @yoursbrunchcafe
               </p>
-              <p className="text-xs sm:text-sm text-[#B5AD9B] mt-1">
+              <p className="text-xs sm:text-sm text-[#CFC2B2] mt-1">
                 {t.footer.instagramDescription}
               </p>
             </div>
@@ -40,7 +40,7 @@ export const Footer: React.FC = () => {
             href={instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#E8CF8A] hover:bg-[#F5E2AC] text-[#090909] text-xs sm:text-sm font-semibold rounded-md transition-all whitespace-nowrap shrink-0 gold-glow-soft"
+            className="btn-3d-primary inline-flex items-center justify-center gap-2 px-6 py-3 text-[#FAF6F0] text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap shrink-0"
           >
             <Instagram className="w-4 h-4 shrink-0" />
             <span>{t.footer.followInstagram}</span>
@@ -48,13 +48,13 @@ export const Footer: React.FC = () => {
           </a>
         </div>
 
-        {/* Brand Name (Typographic — Logo Only Top Left) + Quiet Navigation */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-[#27241D]">
+        {/* Clean Brand Wordmark & Quiet Navigation */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-[#2B1D15]">
           <div className="text-start">
-            <p dir="ltr" className="font-serif text-2xl font-semibold text-[#F5E2AC] leading-tight text-start">
-              {businessSettings.name || 'Yours Brunch and Cafe'}
+            <p dir="ltr" className="font-serif text-2xl font-semibold text-[#E8CF9C] leading-tight text-start">
+              Yours Brunch
             </p>
-            <p className="text-xs text-[#B5AD9B] mt-1">
+            <p className="text-xs text-[#BFAEA0] mt-1">
               <span dir="ltr">{businessSettings.plusCode || 'X7X8+FF, Salé El Jadida, Morocco'}</span>
               {' · '}
               {t.footer.openDailyUntil}{' '}
@@ -62,31 +62,29 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          <nav className="flex flex-wrap items-center gap-6 text-sm text-[#B5AD9B]" aria-label="Footer navigation">
-            <a href="#menu" className="hover:text-[#F5E2AC] transition-colors">
+          <nav className="flex flex-wrap items-center gap-6 text-sm text-[#CFC2B2]" aria-label="Footer navigation">
+            <a href="#menu" className="hover:text-[#E8CF9C] transition-colors">
               {t.nav.menu}
             </a>
-            <a href="#story" className="hover:text-[#F5E2AC] transition-colors">
+            <a href="#story" className="hover:text-[#E8CF9C] transition-colors">
               {t.nav.about}
             </a>
-            <a href="#reviews" className="hover:text-[#F5E2AC] transition-colors">
+            <a href="#reviews" className="hover:text-[#E8CF9C] transition-colors">
               {t.nav.reviews}
             </a>
-            <a href="#contact" className="hover:text-[#F5E2AC] transition-colors">
+            <a href="#contact" className="hover:text-[#E8CF9C] transition-colors">
               {t.nav.visit}
             </a>
           </nav>
         </div>
 
-        {/* Bottom Legal Line */}
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#B5AD9B]">
-          <p>
-            © {currentYear} {businessSettings.name || 'Yours Brunch and Cafe'}. {t.footer.rights}
-          </p>
+        {/* Clean Copyright Line — Zero Boilerplate or Watermarks */}
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#BFAEA0]">
+          <p>© {currentYear} Yours Brunch. {t.footer.rights}</p>
           <button
             type="button"
             onClick={scrollToTop}
-            className="hover:text-[#F5E2AC] transition-colors cursor-pointer"
+            className="hover:text-[#E8CF9C] transition-colors cursor-pointer"
           >
             {t.footer.backToTop}
           </button>

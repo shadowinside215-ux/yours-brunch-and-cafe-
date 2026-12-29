@@ -1,168 +1,229 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { useApp } from '../context/AppContext';
-import { Search, ArrowUpRight } from 'lucide-react';
-import { Tilt3DCard, Scroll3DReveal } from './Scroll3D';
+import { Search, X } from 'lucide-react';
+import { Scroll3DReveal } from './Scroll3D';
+import { FlipMenuBook } from './FlipMenuBook';
 
 export const MenuSection: React.FC = () => {
-  const { categories, menuItems, setSelectedDishModal, t } = useApp();
-  const [activeCategory, setActiveCategory] = useState<string>('all');
+  const { categories, menuItems, businessSettings, setSelectedDishModal, t } = useApp();
+
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string>('');
+  const [activeCatIds, setActiveCatIds] = useState<string[]>([]);
+  const [isBookClosed, setIsBookClosed] = useState<boolean>(true);
+  const [jumpRequest, setJumpRequest] = useState<{ categoryId: string; nonce: number } | null>(
+    null
+  );
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const getCategoryLabel = (catId: string, fallback: string) =>
-    t.menu.categoryNames[catId] || fallback;
+  const sortedCategories = useMemo(() => {
+    return [...categories]
+      .sort((a, b) => a.order - b.order)
+      .map((cat) => ({
+        category: cat,
+        displayName: t.menu.categoryNames[cat.id] || cat.name,
+        count: menuItems.filter((item) => item.category === cat.id).length,
+      }))
+      .filter((entry) => entry.count > 0);
+  }, [categories, menuItems, t.menu.categoryNames]);
 
-  const getItemDescription = (itemId: string, fallback: string) =>
-    t.menu.itemDescriptions[itemId] || fallback;
+  const handleActiveCategoriesChange = useCallback((ids: string[], closed: boolean) => {
+    setActiveCatIds(ids);
+    setIsBookClosed(closed);
+    if (closed) {
+      setSelectedCategoryId('');
+    }
+  }, []);
 
-  const filteredItems = useMemo(() => {
+  const handleCategoryTabClick = (catId: string) => {
+    setSearchQuery('');
+    setSelectedCategoryId(catId);
+    setJumpRequest({ categoryId: catId, nonce: Date.now() });
+  };
+
+  // Live search results across all menu items
+  const searchResults = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
+    if (!q) return [];
     return menuItems.filter((item) => {
-      const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
-      const localizedDesc = getItemDescription(item.id, item.description);
-      const matchesSearch =
-        !q ||
+      const catName =
+        t.menu.categoryNames[item.category] ||
+        categories.find((c) => c.id === item.category)?.name ||
+        '';
+      return (
         item.name.toLowerCase().includes(q) ||
         item.description.toLowerCase().includes(q) ||
-        localizedDesc.toLowerCase().includes(q);
-      return matchesCategory && matchesSearch;
+        catName.toLowerCase().includes(q)
+      );
     });
-  }, [menuItems, activeCategory, searchQuery, t]);
+  }, [menuItems, categories, searchQuery, t.menu.categoryNames]);
+
+  const activeSet = useMemo(() => new Set(activeCatIds), [activeCatIds]);
 
   return (
-    <section id="menu" className="py-20 lg:py-28 bg-[#121210] border-b border-[#27241D]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        {/* Clean Minimal Menu Bar */}
-        <Scroll3DReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-10 border-b border-[#27241D]">
+    <section
+      id="menu"
+      className="scroll-mt-24 py-12 sm:py-14 lg:py-16 bg-[#F3ECE1] text-[#1F140E] border-b border-[#E2D4BF] overflow-hidden"
+    >
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Compact Section Header + Search so the 3D Menu Book sits cleanly within the viewport */}
+        <Scroll3DReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[#DECDB6]">
           <div className="text-start">
+            <p className="text-xs font-semibold tracking-wide text-[#C26A3E] mb-1.5">
+              {t.menu.eyebrow}
+            </p>
             <h2
-              className="font-serif font-semibold text-[#F5E2AC] gold-text-glow tracking-[-0.02em] leading-[1.08]"
-              style={{ fontSize: 'clamp(2.25rem, 3.6vw, 3.4rem)' }}
+              className="font-serif font-semibold text-[#1F140E] tracking-[-0.02em] leading-[1.06] text-balance"
+              style={{ fontSize: 'clamp(2.1rem, 3.4vw, 3.15rem)' }}
             >
               {t.menu.title}
             </h2>
-            <p className="mt-2 text-xs text-[#B5AD9B] tabular-nums">
+            <p className="mt-1.5 text-xs sm:text-sm text-[#6C5A4D] tabular-nums">
               {t.menu.subtitle}
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            {/* Filter Bar: All Only */}
-            <div
-              className="inline-flex items-center p-1 bg-[#090909] border border-[#27241D] rounded-lg"
-              role="tablist"
-              aria-label="Menu filter"
-            >
+          {/* Search Input */}
+          <div className="relative w-full lg:w-76 shrink-0">
+            <Search className="w-4 h-4 text-[#6C5A4D] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              placeholder={t.menu.searchPlaceholder}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-[#FAF6F0] border border-[#D9C7AE] rounded-lg ps-10 pe-9 py-2.5 text-sm text-[#1F140E] placeholder:text-[#6C5A4D]/70 focus:outline-none focus:border-[#C26A3E] focus:bg-white transition-colors"
+            />
+            {searchQuery && (
               <button
-                role="tab"
-                aria-selected={true}
-                onClick={() => setActiveCategory('all')}
-                className="px-3.5 py-2 text-xs rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 bg-[#E8CF8A] text-[#090909] font-semibold"
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+                className="absolute end-2.5 top-1/2 -translate-y-1/2 p-1 text-[#6C5A4D] hover:text-[#1F140E] cursor-pointer"
               >
-                {t.menu.all} ({menuItems.length})
+                <X className="w-4 h-4" />
               </button>
-            </div>
-
-            {/* Minimal Search */}
-            <div className="relative w-full sm:w-56">
-              <Search className="w-4 h-4 text-[#B5AD9B] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                placeholder={t.menu.searchPlaceholder}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#090909] border border-[#27241D] rounded-lg ps-10 pe-4 py-2 text-sm text-[#F4EFE3] placeholder:text-[#B5AD9B]/60 focus:outline-none focus:border-[#E8CF8A] transition-colors"
-              />
-            </div>
+            )}
           </div>
         </Scroll3DReveal>
 
-        {/* Single Unified 3D Interactive Menu Grid */}
-        {filteredItems.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredItems.map((item, idx) => {
-              const catObj = categories.find((c) => c.id === item.category);
-              const categoryName = getCategoryLabel(
-                item.category,
-                catObj?.name || item.category
-              );
-              const dishIndex = String(idx + 1).padStart(2, '0');
-              const description = getItemDescription(item.id, item.description);
-
-              return (
-                <Tilt3DCard
-                  key={item.id}
-                  index={idx}
-                  onClick={() => setSelectedDishModal(item)}
-                  className="bg-[#171613] hover:bg-[#1C1A15] rounded-xl border border-[#27241D] hover:border-[#E8CF8A]/70 hover:shadow-[0_14px_38px_-12px_rgba(232,207,138,0.28)] flex flex-col justify-between cursor-pointer group overflow-hidden text-start transition-all duration-200"
+        {/* Filterable Category Tabs (Click any tab to open the menu & flip straight to that chapter) */}
+        <div
+          className="mt-4 mb-7 flex items-center gap-2 overflow-x-auto pb-1.5"
+          role="tablist"
+          aria-label="Jump to menu category page"
+        >
+          {sortedCategories.map(({ category, displayName, count }) => {
+            const isOpenOnBook = !searchQuery.trim() && !isBookClosed && activeSet.has(category.id);
+            const isDirectPick =
+              !searchQuery.trim() && !isBookClosed && selectedCategoryId === category.id && activeSet.has(category.id);
+            return (
+              <button
+                key={category.id}
+                type="button"
+                role="tab"
+                aria-selected={isOpenOnBook}
+                onClick={() => handleCategoryTabClick(category.id)}
+                className={`px-3.5 py-1.5 text-xs sm:text-[13px] font-medium rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C26A3E] ${
+                  isDirectPick
+                    ? 'bg-[#C26A3E] text-[#FAF6F0] border-[#A8532B] shadow-md'
+                    : isOpenOnBook
+                    ? 'bg-[#241812] text-[#FAF4EB] border-[#241812] shadow-sm'
+                    : 'bg-[#FAF6F0] text-[#5A483C] border-[#DFD0B9] hover:border-[#C26A3E]/60 hover:text-[#1F140E]'
+                }`}
+              >
+                <span>{displayName}</span>
+                <span
+                  className={`ms-1.5 text-[11px] tabular-nums ${
+                    isDirectPick || isOpenOnBook ? 'text-[#E8CF9C]' : 'text-[#8C7765]'
+                  }`}
                 >
-                  {/* Only show photo if explicitly uploaded by owner */}
-                  {item.imageUrl && (
-                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#090909] border-b border-[#27241D]">
-                      <img
-                        src={item.imageUrl}
-                        alt={item.name}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                  )}
+                  ({count})
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-                  <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between gap-3 text-xs text-[#B5AD9B]">
-                        <span className="tabular-nums font-semibold text-[#E8CF8A]">{dishIndex}</span>
-                        <span className="truncate">{categoryName}</span>
-                      </div>
+        {/* PHYSICAL 3D HARDCOVER MENU BOOK OR LIVE SEARCH SHEET */}
+        {searchQuery.trim() ? (
+          <div className="max-w-[1040px] mx-auto rounded-2xl bg-gradient-to-br from-[#2E1D14] via-[#1C120C] to-[#261710] p-3 sm:p-4 shadow-[0_28px_60px_-20px_rgba(26,17,12,0.5)] border border-[#D4AF6A]/45">
+            <div className="min-h-[520px] bg-[#FBF7F0] rounded-xl p-6 sm:p-9 text-start border border-[#E2D4BF]">
+              <div className="flex items-center justify-between gap-4 pb-4 mb-6 border-b border-[#DFD0B9]">
+                <div>
+                  <p className="text-xs font-semibold text-[#C26A3E]">
+                    {t.menu.searchResultsTitle}
+                  </p>
+                  <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1F140E]">
+                    “{searchQuery}” ({searchResults.length})
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="px-4 py-2 bg-[#241812] hover:bg-[#C26A3E] text-[#FAF4EB] text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0"
+                >
+                  {t.menu.resetFilter}
+                </button>
+              </div>
 
-                      <div className="mt-4 flex items-baseline justify-between gap-4">
-                        <h3 className="font-serif text-2xl font-semibold text-[#F4EFE3] group-hover:text-[#F5E2AC] transition-colors leading-snug">
-                          {item.name}
-                        </h3>
-                        <span
-                          dir="ltr"
-                          className="text-base font-semibold text-[#F5E2AC] gold-text-glow tabular-nums whitespace-nowrap shrink-0"
-                        >
-                          {item.priceMAD !== null ? `${item.priceMAD} DH` : t.menu.askServer}
-                        </span>
-                      </div>
-
-                      <p className="mt-3 text-sm text-[#B5AD9B] leading-relaxed tracking-[0.01em]">
-                        {description}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 pt-4 border-t border-[#27241D] flex items-center justify-between text-xs">
-                      <span className="text-[#B5AD9B]">
-                        {item.isAvailable ? t.menu.available : t.menu.unavailable}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-medium text-[#E8CF8A] group-hover:text-[#F5E2AC] transition-colors">
-                        <span>{t.menu.details}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </span>
-                    </div>
-                  </div>
-                </Tilt3DCard>
-              );
-            })}
+              {searchResults.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3.5">
+                  {searchResults.map((item) => {
+                    const catName =
+                      t.menu.categoryNames[item.category] ||
+                      categories.find((c) => c.id === item.category)?.name ||
+                      '';
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setSelectedDishModal(item)}
+                        className="w-full text-start group rounded-lg px-2.5 py-2 -mx-2.5 hover:bg-[#F3E9D8] transition-colors cursor-pointer"
+                      >
+                        <div className="flex items-baseline gap-2.5">
+                          <span className="font-serif text-xl font-semibold text-[#1F140E] group-hover:text-[#A8532B]">
+                            {item.name}
+                          </span>
+                          <span className="flex-1 border-b border-dotted border-[#CBBBA3] mb-1.5" />
+                          <span
+                            dir="ltr"
+                            className="text-sm font-bold text-[#A8532B] tabular-nums whitespace-nowrap"
+                          >
+                            {item.priceMAD !== null ? `${item.priceMAD} DH` : t.menu.askServer}
+                          </span>
+                        </div>
+                        <p className="text-[11px] font-medium text-[#8C7765] mt-0.5">{catName}</p>
+                        {item.description && item.description.trim().length > 0 && (
+                          <p className="mt-1 text-xs text-[#5F4D40] leading-relaxed">
+                            {item.description}
+                          </p>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="py-20 text-center">
+                  <p className="font-serif text-2xl font-semibold text-[#1F140E]">
+                    {t.menu.noMatchTitle}
+                  </p>
+                  <p className="text-sm text-[#6C5A4D] mt-2">
+                    {t.menu.noMatchPrefix} “{searchQuery}”.
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         ) : (
-          <div className="py-16 px-6 text-center bg-[#171613] rounded-xl border border-[#27241D]">
-            <p className="font-serif text-2xl font-medium text-[#F4EFE3]">
-              {t.menu.noMatchTitle}
-            </p>
-            <p className="text-sm text-[#B5AD9B] mt-2">
-              {t.menu.noMatchPrefix} “{searchQuery}”.
-            </p>
-            <button
-              onClick={() => {
-                setSearchQuery('');
-                setActiveCategory('all');
-              }}
-              className="mt-5 px-5 py-2.5 bg-[#E8CF8A] text-[#090909] text-xs font-semibold rounded-md hover:bg-[#F5E2AC] transition-colors cursor-pointer"
-            >
-              {t.menu.resetFilter}
-            </button>
-          </div>
+          <FlipMenuBook
+            categories={categories}
+            menuItems={menuItems}
+            business={businessSettings}
+            t={t}
+            onSelectDish={setSelectedDishModal}
+            highlightedCategoryId={selectedCategoryId}
+            onActiveCategoriesChange={handleActiveCategoriesChange}
+            jumpRequest={jumpRequest}
+          />
         )}
       </div>
     </section>

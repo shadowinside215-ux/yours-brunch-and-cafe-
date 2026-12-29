@@ -1,13 +1,7 @@
 import React, { useRef } from 'react';
 import { useApp } from '../context/AppContext';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useSpring,
-  useReducedMotion,
-} from 'motion/react';
+import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'motion/react';
 
 export const Hero: React.FC = () => {
   const { businessSettings, t } = useApp();
@@ -18,27 +12,20 @@ export const Hero: React.FC = () => {
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
+  const smoothScroll = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
+  const textY = useTransform(smoothScroll, [0, 1], [0, 32]);
+  const textRotateX = useTransform(smoothScroll, [0, 1], [0, 8]);
+  const textOpacity = useTransform(smoothScroll, [0, 0.85], [1, 0.4]);
 
-  const smoothScroll = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 26,
-    mass: 0.4,
-  });
-
-  const rotateX = useTransform(smoothScroll, [0, 1], [0, 10]);
-  const scale = useTransform(smoothScroll, [0, 1], [1, 0.96]);
-  const y = useTransform(smoothScroll, [0, 1], [0, 32]);
-
+  const closingTime = businessSettings.closingTime || '11:00 PM';
   const mapsUrl =
     businessSettings.mapsUrl ||
     'https://www.google.com/maps/search/?api=1&query=Yours+Brunch+and+Cafe';
 
-  const closingTime = businessSettings.closingTime || '11:00 PM';
-
-  const handleScrollToMenu = () => {
+  const scrollToMenu = () => {
     const el = document.querySelector('#menu');
     if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 92;
+      const top = el.getBoundingClientRect().top + window.scrollY - 84;
       window.scrollTo({ top, behavior: 'smooth' });
     }
   };
@@ -47,75 +34,101 @@ export const Hero: React.FC = () => {
     <section
       ref={sectionRef}
       id="home"
-      className="relative bg-[#090909] pt-16 pb-20 lg:pt-24 lg:pb-28 border-b border-[#27241D] overflow-hidden"
+      className="relative bg-[#1A110C] text-[#FAF4EB] pt-14 pb-14 lg:pt-20 lg:pb-20 border-b border-[#332219] overflow-hidden"
     >
-      {/* Subtle warm light-gold ambient halo */}
+      {/* Warm Espresso & Brushed Brass Studio Glow */}
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[300px] pointer-events-none"
+        className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(245, 226, 172, 0.1) 0%, rgba(9, 9, 9, 0) 72%)',
+            'radial-gradient(ellipse 70% 56% at 50% 38%, rgba(194, 106, 62, 0.14) 0%, rgba(212, 175, 106, 0.06) 45%, rgba(26, 17, 12, 0) 76%)',
         }}
       />
 
-      <div className="max-w-4xl mx-auto px-6 lg:px-10 perspective-stage relative z-10">
+      <div className="max-w-5xl mx-auto px-6 lg:px-10 relative z-10 perspective-stage">
         <motion.div
           style={
             prefersReduced
               ? undefined
               : {
-                  rotateX,
-                  scale,
-                  y,
+                  y: textY,
+                  rotateX: textRotateX,
+                  opacity: textOpacity,
                   transformStyle: 'preserve-3d',
-                  willChange: 'transform',
+                  willChange: 'transform, opacity',
                 }
           }
-          className="flex flex-col items-center text-center"
+          className="flex flex-col items-center text-center space-y-5"
         >
-          <p className="text-xs font-medium tracking-wide text-[#B5AD9B]">
-            <span>{t.hero.category}</span>
-            <span className="mx-2 text-[#E8CF8A]" aria-hidden="true">·</span>
-            <span>{t.hero.city}</span>
+          <p className="text-xs font-semibold tracking-wide text-[#D4AF6A]">
+            <span>{t.hero.eyebrow}</span>
+            <span className="mx-2 text-[#C26A3E]" aria-hidden="true">·</span>
+            <span className="text-[#CFC2B2]">{t.hero.city}</span>
           </p>
 
           <h1
             dir="ltr"
-            className="mt-5 font-serif font-semibold text-[#F4EFE3] tracking-[-0.02em] leading-[1.04] text-balance"
-            style={{ fontSize: 'clamp(3rem, 6vw, 5.25rem)' }}
+            className="font-serif font-semibold text-[#FAF4EB] tracking-[-0.025em] leading-[1.02] text-balance"
+            style={{ fontSize: 'clamp(3.15rem, 6.2vw, 5.35rem)' }}
           >
-            Yours Brunch <span className="italic font-normal text-[#F5E2AC] gold-text-glow">&amp;</span> Cafe.
+            Yours <span className="italic font-normal text-[#E8CF9C] brass-text-glow">Brunch</span>
           </h1>
 
-          <p className="mt-6 text-[15px] sm:text-lg text-[#B5AD9B] leading-relaxed max-w-2xl tracking-[0.01em]">
-            {t.hero.subtitlePrefix}{' '}
-            <span dir="ltr" className="text-[#F5E2AC] font-medium">
-              {closingTime}
-            </span>
-            .
+          <p className="font-serif text-xl sm:text-2xl text-[#E8CF9C]/95 leading-snug max-w-2xl text-balance">
+            {t.hero.tagline}
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
+          <p className="text-[15px] sm:text-base text-[#CFC2B2] leading-relaxed max-w-xl tracking-[0.01em]">
+            {t.hero.subtitle}
+          </p>
+
+          {/* Tactile 3D CTAs */}
+          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
             <button
-              onClick={handleScrollToMenu}
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#E8CF8A] hover:bg-[#F5E2AC] text-[#090909] text-sm font-semibold rounded-md transition-all cursor-pointer whitespace-nowrap shrink-0 gold-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5E2AC]"
+              type="button"
+              onClick={scrollToMenu}
+              className="btn-3d-primary inline-flex items-center gap-2.5 px-7 py-3.5 text-[#FAF6F0] text-sm font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CF9C]"
             >
               <span>{t.hero.viewMenu}</span>
-              <ArrowDown className="w-4 h-4" />
+              <ArrowDown className="w-4 h-4 shrink-0" />
             </button>
 
             <a
               href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F5E2AC] border-b border-[#E8CF8A]/60 hover:border-[#F5E2AC] pb-1 transition-colors whitespace-nowrap shrink-0"
+              className="btn-3d-brass inline-flex items-center gap-2.5 px-7 py-3.5 text-[#FAF4EB] border border-[#D4AF6A]/45 hover:border-[#E8CF9C] text-sm font-semibold rounded-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CF9C]"
             >
               <span>{t.hero.openMaps}</span>
-              <ArrowUpRight className="w-4 h-4 text-[#E8CF8A]" />
+              <ArrowUpRight className="w-4 h-4 text-[#D4AF6A] shrink-0" />
             </a>
           </div>
         </motion.div>
+
+        {/* Clean Unboxed Hairline Cafe Facts Row */}
+        <div className="mt-12 lg:mt-16 pt-6 border-t border-[#332219] flex flex-wrap items-center justify-center sm:justify-between gap-x-8 gap-y-3 text-xs sm:text-sm text-[#CFC2B2]">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="text-[#FAF4EB] font-medium">{t.hero.hoursShort}</span>
+            <span dir="ltr" className="text-[#E8CF9C] font-semibold tabular-nums">
+              {closingTime}
+            </span>
+          </div>
+
+          <div dir="ltr" className="text-[#CFC2B2]">
+            {t.hero.addressShort}
+          </div>
+
+          <div className="flex items-center gap-2 tabular-nums">
+            <span className="text-[#E8CF9C] font-semibold">
+              {(businessSettings.rating || 3.7).toFixed(1)} / 5
+            </span>
+            <span aria-hidden="true" className="text-[#D4AF6A]/50">·</span>
+            <span>
+              {businessSettings.reviewCount || 122} {t.hero.reviewsWord}
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );

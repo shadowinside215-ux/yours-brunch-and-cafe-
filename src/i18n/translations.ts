@@ -14,36 +14,46 @@ export interface TranslationDictionary {
     navigation: string;
   };
   hero: {
-    category: string;
+    eyebrow: string;
     city: string;
-    subtitlePrefix: string;
+    tagline: string;
+    subtitle: string;
     viewMenu: string;
     openMaps: string;
-    cardEyebrow: string;
-    cardTitle: string;
-    addressLabel: string;
-    hoursLabel: string;
-    hoursValuePrefix: string;
-    priceRangeLabel: string;
-    priceRangeValue: string;
-    ratingLabel: string;
+    hoursShort: string;
+    addressShort: string;
+    ratingShort: string;
     reviewsWord: string;
-    terraceNote: string;
   };
   menu: {
+    eyebrow: string;
     title: string;
     subtitle: string;
-    all: string;
     searchPlaceholder: string;
     available: string;
     unavailable: string;
-    details: string;
     askServer: string;
+    prevPage: string;
+    nextPage: string;
+    pageLabel: string;
+    closeMenu: string;
+    openMenu: string;
+    coverSubtitle: string;
+    openCoverHint: string;
+    backCoverTitle: string;
+    backCoverSubtitle: string;
+    reopenCoverHint: string;
+    welcomeTitle: string;
+    welcomeNote: string;
+    contentsTitle: string;
+    continuedLabel: string;
+    swipeHintMobile: string;
+    arrowsHintDesktop: string;
+    searchResultsTitle: string;
     noMatchTitle: string;
     noMatchPrefix: string;
     resetFilter: string;
     categoryNames: Record<string, string>;
-    itemDescriptions: Record<string, string>;
   };
   modal: {
     preparedFresh: string;
@@ -52,16 +62,21 @@ export interface TranslationDictionary {
     closeAria: string;
   };
   about: {
-    philosophyLabel: string;
-    philosophyTitle: string;
+    eyebrow: string;
+    title: string;
+    intro: string;
     philosophyQuote: string;
     categoryLabel: string;
     locationLabel: string;
     scheduleLabel: string;
     dailyUntil: string;
-    aboutLabel: string;
-    aboutIntro: string;
-    pillars: Array<{ index: string; title: string; description: string }>;
+    storyCards: Array<{
+      index: string;
+      kicker: string;
+      title: string;
+      description: string;
+      detail: string;
+    }>;
     galleryLabel: string;
   };
   reviews: {
@@ -78,6 +93,7 @@ export interface TranslationDictionary {
     label: string;
     title: string;
     subtitle: string;
+    infoTitle: string;
     locationLabel: string;
     directMaps: string;
     hoursLabel: string;
@@ -103,7 +119,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     langName: 'English',
     nav: {
       menu: 'Menu',
-      about: 'About',
+      about: 'Story',
       reviews: 'Reviews',
       visit: 'Visit',
       moreOptions: 'Menu & Options',
@@ -113,104 +129,109 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       navigation: 'Sections',
     },
     hero: {
-      category: 'Coffee Shop / Brunch Restaurant',
+      eyebrow: 'Café & Brunch Restaurant',
       city: 'Salé El Jadida, Morocco',
-      subtitlePrefix:
-        'Slow mornings, handcrafted coffee, and freshly prepared Moroccan plates in Salé El Jadida. Enjoy indoor dining or our outdoor terrace daily until',
-      viewMenu: 'View menu',
-      openMaps: 'Open in Google Maps',
-      cardEyebrow: 'Salé El Jadida · Morocco',
-      cardTitle: 'At a Glance',
-      addressLabel: 'Address',
-      hoursLabel: 'Hours & Service',
-      hoursValuePrefix: 'Dine-in & Terrace · Open daily till',
-      priceRangeLabel: 'Price Range',
-      priceRangeValue: 'DH 22–40 per plate',
-      ratingLabel: 'Google Rating',
+      tagline: 'Warm espresso, sizzling Moroccan skillets & unhurried mornings.',
+      subtitle:
+        'An upscale neighborhood café and brunch house crafted for velvety lattes, hearty breakfasts, and signature M9ila plates served indoors or on our sunlit terrace.',
+      viewMenu: 'Open Menu',
+      openMaps: 'Get Directions',
+      hoursShort: 'Open daily until',
+      addressShort: 'Salé El Jadida · X7X8+FF',
+      ratingShort: 'Google Rating',
       reviewsWord: 'reviews',
-      terraceNote: 'Freshly prepared to order · Indoor & Outdoor Seating',
     },
     menu: {
-      title: 'Menu',
-      subtitle: 'Freshly prepared to order · Prices in Moroccan Dirham (DH)',
-      all: 'All',
-      searchPlaceholder: 'Search menu...',
+      eyebrow: 'The Kitchen & Espresso Bar',
+      title: 'Yours Brunch Menu',
+      subtitle: 'Click or drag a corner to turn the pages · Prices in Moroccan Dirham (DH)',
+      searchPlaceholder: 'Search any dish or drink...',
       available: 'Available · Dine-in',
       unavailable: 'Currently unavailable',
-      details: 'Details',
       askServer: 'Ask server',
-      noMatchTitle: 'No matching dishes found',
-      noMatchPrefix: 'No items matched',
-      resetFilter: 'Reset filter',
+      prevPage: 'Previous',
+      nextPage: 'Next',
+      pageLabel: 'Page',
+      closeMenu: 'Close Menu',
+      openMenu: 'Open Menu',
+      coverSubtitle: 'Café & Brunch Restaurant · Salé El Jadida',
+      openCoverHint: 'Click or drag corner to open',
+      backCoverTitle: 'Thank You for Visiting',
+      backCoverSubtitle: 'Open daily until 11:00 PM · X7X8+FF, Salé El Jadida',
+      reopenCoverHint: 'Click or drag to reopen menu',
+      welcomeTitle: 'Welcome to Our Table',
+      welcomeNote:
+        'Every plate, coffee, and fresh juice is prepared to order. Tap any chapter below or turn the page to explore.',
+      contentsTitle: 'Chapters',
+      continuedLabel: 'cont.',
+      swipeHintMobile: 'Drag corner or swipe to flip pages',
+      arrowsHintDesktop: 'Drag a page corner or use arrows to flip',
+      searchResultsTitle: 'Search Results',
+      noMatchTitle: 'No matching items found',
+      noMatchPrefix: 'No dishes matched',
+      resetFilter: 'Back to menu book',
       categoryNames: {
-        'm9ila-house': 'House & Kefta M9ila',
-        'm9ila-seafood': 'Seafood M9ila (Fruits de Mer)',
-      },
-      itemDescriptions: {
-        'yours-m9ila':
-          'The house signature skillet of Yours Brunch and Cafe. Sizzling farm eggs prepared in comforting spiced tomato sauce with Moroccan herbs and house seasoning, served piping hot with fresh bread.',
-        'm9ila-kefta':
-          'Traditional bubbling skillet featuring Moroccan spiced minced beef meatballs (kefta), slow-simmered in rich tomato chermoula, garlic, cumin, and fresh cilantro.',
-        'm9ila-calamar':
-          'Tender calamari sautéed in a sizzling virgin olive oil skillet with fresh garlic, chopped flat-leaf parsley, lemon, paprika, and savory Moroccan spices.',
-        'm9ila-crevette':
-          'Succulent fresh pink shrimp cooked to perfection in a bubbling skillet with olive oil, garlic, mild chili, tomato chermoula, and fragrant garden herbs.',
-        'm9ila-bouzroug':
-          'Authentic coastal Moroccan specialty: fresh mussels (bouzroug) simmered in a robust spiced tomato chermoula sauce with cumin, garlic, coriander, and lemon.',
-        'm9ila-mix':
-          'The grand royal skillet combining tender calamari, juicy shrimp, and spiced kefta meatballs in rich aromatic chermoula sauce.',
+        'coffee-hot-iced': 'Coffee Hot & Iced',
+        'fresh-cold-drinks': 'Fresh & Cold Drinks',
+        'sweet-cold-drinks': 'Sweet & Cold Drinks',
+        'bubble-boba-tea': 'Bubble & Boba Tea',
+        breakfast: 'Breakfast',
+        omelette: 'Omelette',
+        m9ila: 'M9ila',
+        bagel: 'Bagel',
+        toast: 'Toast',
+        'toast-sandwich': 'Toast Sandwich',
       },
     },
     modal: {
-      preparedFresh: 'Prepared fresh to order · Dine-in',
+      preparedFresh: 'Prepared fresh to order · Dine-in & Terrace',
       unavailable: 'Currently unavailable',
       close: 'Close',
       closeAria: 'Close dish details',
     },
     about: {
-      philosophyLabel: 'Philosophy & Hospitality',
-      philosophyTitle: 'Slow mornings & shared tables.',
+      eyebrow: 'Atmosphere & Craft',
+      title: 'Designed for slow mornings & shared tables.',
+      intro:
+        'From the first pull of espresso at sunrise to late-evening conversations over warm skillets, Yours Brunch pairs tactile warmth with genuine Moroccan hospitality.',
       philosophyQuote:
-        '“Brunch is more than a meal. It is time to slow down, catch up with friends, enjoy a comforting coffee, and discover something delicious in Salé El Jadida.”',
-      categoryLabel: 'Category',
-      locationLabel: 'Location',
-      scheduleLabel: 'Schedule',
+        '“Brunch is more than a meal. It is time to slow down, catch up with friends, enjoy a comforting coffee, and savor something freshly prepared in Salé El Jadida.”',
+      categoryLabel: 'Concept',
+      locationLabel: 'Address',
+      scheduleLabel: 'Hours',
       dailyUntil: 'Daily until',
-      aboutLabel: 'About Yours Brunch and Cafe',
-      aboutIntro:
-        'Yours Brunch and Cafe welcomes you to peaceful mornings and relaxed afternoons. Whether you stop by for your daily espresso, a freshly prepared M9ila plate, or a leisurely weekend brunch with friends, our terrace and cozy interior offer the ideal setting.',
-      pillars: [
+      storyCards: [
         {
           index: '01',
-          title: 'Coffee & Cafe Favorites',
+          kicker: 'Espresso Bar',
+          title: 'Specialty Coffee & Velvet Pours',
           description:
-            'Velvety cafe lattes, robust espresso, and blended beverages crafted to start your morning right.',
+            'Calibrated espressos, silky lattes, iced coffee creations, and traditional Moroccan tea crafted to order.',
+          detail: 'Freshly brewed all day',
         },
         {
           index: '02',
-          title: 'Sweet & Savory Brunch',
+          kicker: 'Morning Kitchen',
+          title: 'Sizzling M9ila & Hearty Breakfasts',
           description:
-            'Freshly cooked savory plates, traditional Moroccan M9ila, and comforting brunch favorites prepared to order.',
+            'Traditional Moroccan M9ila skillets, Fasi & Chamali breakfasts, fresh bagels, and loaded toasts.',
+          detail: 'Prepared fresh to order',
         },
         {
           index: '03',
-          title: 'A Cozy, Welcoming Atmosphere',
+          kicker: 'The Space',
+          title: 'Warm Interior & Sunlit Terrace',
           description:
-            'Pleasant decoration, kind and attentive staff, and comfortable indoor and outdoor terrace seating.',
-        },
-        {
-          index: '04',
-          title: 'A Place to Share Moments',
-          description:
-            'The ideal setting in Salé El Jadida to meet friends, enjoy a slow breakfast, or unwind in the evening.',
+            'Pleasant architectural decor, soft ambient lighting, attentive staff, and relaxed outdoor terrace seating.',
+          detail: 'Indoor dining & outdoor terrace',
         },
       ],
-      galleryLabel: 'Gallery',
+      galleryLabel: 'Café Moments',
     },
     reviews: {
-      label: 'Google Reviews',
+      label: 'Guest Impressions',
       basedOnPrefix: 'Based on',
-      basedOnSuffix: 'published customer reviews in Salé El Jadida.',
+      basedOnSuffix: 'published Google reviews in Salé El Jadida.',
       readAllPrefix: 'Read all',
       readAllSuffix: 'reviews on Google Maps',
       quote:
@@ -229,13 +250,14 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       label: 'Visit & Contact',
       title: 'Find Us in Salé El Jadida',
       subtitle:
-        'Join us for your morning espresso, a slow brunch with friends, or an evening meal.',
-      locationLabel: 'Location & Plus Code',
-      directMaps: 'Direct Google Maps: Yours Brunch and Cafe',
+        'Stop by for your morning espresso, a leisurely brunch with friends, or an evening plate on our terrace.',
+      infoTitle: 'Hours & Location',
+      locationLabel: 'Address & Plus Code',
+      directMaps: 'Google Maps: Yours Brunch and Cafe',
       hoursLabel: 'Opening Hours',
-      openDailyPrefix: 'Open Daily · Reported closing at',
+      openDailyPrefix: 'Open Daily · Closing at',
       hoursNotice:
-        'Reported closing time is 11 PM. Complete schedule is subject to verification with the owner.',
+        'Reported closing time is 11:00 PM. Complete schedule is subject to verification with the café.',
       phoneLabel: 'Telephone & Inquiries',
       openMaps: 'Open in Google Maps',
       callNow: 'Call Now',
@@ -245,7 +267,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       openDailyUntil: 'Open daily until',
       instagramEyebrow: 'Official Instagram',
       instagramDescription:
-        'Follow daily specials, freshly prepared plates, and café updates.',
+        'Follow daily specials, freshly poured lattes, and seasonal brunch plates.',
       followInstagram: 'Follow @yoursbrunchcafe',
       rights: 'All rights reserved.',
       backToTop: 'Back to top',
@@ -256,7 +278,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     langName: 'Français',
     nav: {
       menu: 'Menu',
-      about: 'À propos',
+      about: 'Histoire',
       reviews: 'Avis',
       visit: 'Visiter',
       moreOptions: 'Menu et options',
@@ -266,104 +288,109 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       navigation: 'Sections',
     },
     hero: {
-      category: 'Café / Restaurant Brunch',
+      eyebrow: 'Café & Restaurant Brunch',
       city: 'Salé El Jadida, Maroc',
-      subtitlePrefix:
-        'Matinées douces, café artisanal et plats marocains fraîchement préparés à Salé El Jadida. Profitez de notre salle intérieure ou de notre terrasse tous les jours jusqu’à',
-      viewMenu: 'Voir le menu',
-      openMaps: 'Ouvrir dans Google Maps',
-      cardEyebrow: 'Salé El Jadida · Maroc',
-      cardTitle: 'Informations clés',
-      addressLabel: 'Adresse',
-      hoursLabel: 'Horaires et service',
-      hoursValuePrefix: 'Sur place et terrasse · Ouvert tous les jours jusqu’à',
-      priceRangeLabel: 'Tarifs',
-      priceRangeValue: '22–40 DH par plat',
-      ratingLabel: 'Note Google',
+      tagline: 'Espresso velouté, poêlées marocaines & matins sans hâte.',
+      subtitle:
+        'Un café-restaurant chaleureux pensé pour des lattes crémeux, des petits-déjeuners généreux et nos M9ila signatures servis en salle ou en terrasse.',
+      viewMenu: 'Ouvrir le Menu',
+      openMaps: 'Itinéraire',
+      hoursShort: 'Ouvert tous les jours jusqu’à',
+      addressShort: 'Salé El Jadida · X7X8+FF',
+      ratingShort: 'Note Google',
       reviewsWord: 'avis',
-      terraceNote: 'Préparé à la commande · Salle intérieure et terrasse',
     },
     menu: {
-      title: 'Menu',
-      subtitle: 'Préparé frais à la commande · Prix en Dirham marocain (DH)',
-      all: 'Tout',
-      searchPlaceholder: 'Rechercher un plat...',
+      eyebrow: 'La Cuisine & Bar à Espresso',
+      title: 'Yours Brunch Menu',
+      subtitle: 'Cliquez ou glissez un coin pour tourner les pages · Prix en Dirham (DH)',
+      searchPlaceholder: 'Rechercher un plat ou boisson...',
       available: 'Disponible · Sur place',
       unavailable: 'Actuellement indisponible',
-      details: 'Détails',
       askServer: 'Demander au serveur',
+      prevPage: 'Précédent',
+      nextPage: 'Suivant',
+      pageLabel: 'Page',
+      closeMenu: 'Fermer le menu',
+      openMenu: 'Ouvrir le menu',
+      coverSubtitle: 'Café & Restaurant Brunch · Salé El Jadida',
+      openCoverHint: 'Cliquez ou glissez le coin pour ouvrir',
+      backCoverTitle: 'Merci de Votre Visite',
+      backCoverSubtitle: 'Ouvert tous les jours jusqu’à 23h00 · X7X8+FF, Salé El Jadida',
+      reopenCoverHint: 'Cliquez ou glissez pour rouvrir le menu',
+      welcomeTitle: 'Bienvenue à Notre Table',
+      welcomeNote:
+        'Chaque plat, café et jus frais est préparé à la commande. Choisissez un chapitre ou tournez la page.',
+      contentsTitle: 'Chapitres',
+      continuedLabel: 'suite',
+      swipeHintMobile: 'Glissez le coin ou balayez pour tourner les pages',
+      arrowsHintDesktop: 'Glissez un coin ou utilisez les flèches pour tourner',
+      searchResultsTitle: 'Résultats de recherche',
       noMatchTitle: 'Aucun plat trouvé',
       noMatchPrefix: 'Aucun résultat pour',
-      resetFilter: 'Réinitialiser le filtre',
+      resetFilter: 'Retour à la carte',
       categoryNames: {
-        'm9ila-house': 'M9ila Maison & Kefta',
-        'm9ila-seafood': 'M9ila Fruits de Mer',
-      },
-      itemDescriptions: {
-        'yours-m9ila':
-          'La poêlée signature de Yours Brunch and Cafe. Œufs fermiers mijotés dans une sauce tomate épicée aux herbes marocaines et assaisonnement maison, servis brûlants avec du pain frais.',
-        'm9ila-kefta':
-          'Poêlée traditionnelle garnie de boulettes de bœuf haché (kefta) aux épices marocaines, mijotées dans une riche chermoula à la tomate, ail, cumin et coriandre fraîche.',
-        'm9ila-calamar':
-          'Calamars tendres sautés à l’huile d’olive vierge avec ail frais, persil plat ciselé, citron, paprika et épices marocaines savoureuses.',
-        'm9ila-crevette':
-          'Crevettes roses fraîches saisies à la perfection dans une poêlée parfumée à l’huile d’olive, ail, piment doux, chermoula à la tomate et herbes aromatiques.',
-        'm9ila-bouzroug':
-          'Spécialité côtière marocaine authentique : moules fraîches (bouzroug) mijotées dans une sauce chermoula relevée au cumin, ail, coriandre et citron.',
-        'm9ila-mix':
-          'La grande poêlée royale réunissant calamars tendres, crevettes juteuses et boulettes de kefta épicées dans une chermoula aromatique.',
+        'coffee-hot-iced': 'Coffee Hot & Iced',
+        'fresh-cold-drinks': 'Fresh & Cold Drinks',
+        'sweet-cold-drinks': 'Sweet & Cold Drinks',
+        'bubble-boba-tea': 'Bubble & Boba Tea',
+        breakfast: 'Breakfast',
+        omelette: 'Omelette',
+        m9ila: 'M9ila',
+        bagel: 'Bagel',
+        toast: 'Toast',
+        'toast-sandwich': 'Toast Sandwich',
       },
     },
     modal: {
-      preparedFresh: 'Préparé frais à la commande · Sur place',
+      preparedFresh: 'Préparé frais à la commande · Salle & Terrasse',
       unavailable: 'Actuellement indisponible',
       close: 'Fermer',
       closeAria: 'Fermer les détails du plat',
     },
     about: {
-      philosophyLabel: 'Philosophie & Hospitalité',
-      philosophyTitle: 'Matins doux & tables partagées.',
+      eyebrow: 'Atmosphère & Savoir-Faire',
+      title: 'Pensé pour des matins doux & tables partagées.',
+      intro:
+        'Du premier espresso du matin aux discussions du soir autour de nos poêlées chaudes, Yours Brunch marie élégance chaleureuse et hospitalité marocaine sincère.',
       philosophyQuote:
-        '« Le brunch est plus qu’un repas. C’est un moment pour ralentir, retrouver ses amis, savourer un café réconfortant et découvrir de délicieuses saveurs à Salé El Jadida. »',
-      categoryLabel: 'Catégorie',
-      locationLabel: 'Emplacement',
+        '« Le brunch est plus qu’un repas. C’est un moment pour ralentir, retrouver ses amis, savourer un café réconfortant et déguster des plats préparés à la minute à Salé El Jadida. »',
+      categoryLabel: 'Concept',
+      locationLabel: 'Adresse',
       scheduleLabel: 'Horaires',
       dailyUntil: 'Tous les jours jusqu’à',
-      aboutLabel: 'À propos de Yours Brunch and Cafe',
-      aboutIntro:
-        'Yours Brunch and Cafe vous accueille pour des matins paisibles et des après-midis détendus. Que vous passiez pour votre espresso quotidien, une M9ila fraîchement préparée ou un brunch entre amis, notre terrasse et notre intérieur chaleureux vous offrent le cadre idéal.',
-      pillars: [
+      storyCards: [
         {
           index: '01',
-          title: 'Cafés & Boissons Signatures',
+          kicker: 'Bar à Espresso',
+          title: 'Café de Spécialité & Lattes Veloutés',
           description:
-            'Lattes veloutés, espressos intenses et boissons préparées avec soin pour bien commencer la journée.',
+            'Espressos calibrés, lattes onctueux, cafés glacés et thé marocain préparés à la commande.',
+          detail: 'Préparé frais toute la journée',
         },
         {
           index: '02',
-          title: 'Brunch Sucré & Salé',
+          kicker: 'Cuisine du Matin',
+          title: 'M9ila Brûlantes & Petits-Déjeuners',
           description:
-            'Plats salés cuisinés à la minute, M9ila marocaine traditionnelle et classiques du brunch préparés à la commande.',
+            'Poêlées marocaines M9ila, petits-déjeuners Fasi & Chamali, bagels frais et toasts gourmands.',
+          detail: 'Cuisiné frais à la minute',
         },
         {
           index: '03',
-          title: 'Atmosphère Chaleureuse',
+          kicker: 'Le Lieu',
+          title: 'Intérieur Chaleureux & Terrasse',
           description:
-            'Décoration soignée, personnel attentionné et places confortables en salle comme en terrasse.',
-        },
-        {
-          index: '04',
-          title: 'Un Lieu de Partage',
-          description:
-            'L’adresse idéale à Salé El Jadida pour retrouver ses proches, prendre un petit-déjeuner tranquille ou se détendre en soirée.',
+            'Décoration soignée, lumière douce, personnel attentionné et terrasse extérieure agréable toute la journée.',
+          detail: 'Salle intérieure & terrasse extérieure',
         },
       ],
-      galleryLabel: 'Galerie',
+      galleryLabel: 'Instants au Café',
     },
     reviews: {
-      label: 'Avis Google',
+      label: 'Impressions Clients',
       basedOnPrefix: 'Basé sur',
-      basedOnSuffix: 'avis clients publiés à Salé El Jadida.',
+      basedOnSuffix: 'avis Google publiés à Salé El Jadida.',
       readAllPrefix: 'Lire les',
       readAllSuffix: 'avis sur Google Maps',
       quote:
@@ -383,10 +410,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       title: 'Nous Trouver à Salé El Jadida',
       subtitle:
         'Rejoignez-nous pour votre espresso matinal, un brunch convivial entre amis ou un repas en soirée.',
+      infoTitle: 'Horaires & Adresse',
       locationLabel: 'Adresse & Plus Code',
-      directMaps: 'Google Maps direct : Yours Brunch and Cafe',
+      directMaps: 'Google Maps : Yours Brunch and Cafe',
       hoursLabel: 'Horaires d’ouverture',
-      openDailyPrefix: 'Ouvert tous les jours · Fermeture indiquée à',
+      openDailyPrefix: 'Ouvert tous les jours · Fermeture à',
       hoursNotice:
         'L’heure de fermeture indiquée est 23h00. Les horaires complets peuvent être confirmés auprès du café.',
       phoneLabel: 'Téléphone & Renseignements',
@@ -398,7 +426,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       openDailyUntil: 'Ouvert tous les jours jusqu’à',
       instagramEyebrow: 'Instagram Officiel',
       instagramDescription:
-        'Suivez nos spécialités du jour, nos plats fraîchement préparés et les nouveautés du café.',
+        'Suivez nos spécialités du jour, nos lattes fraîchement versés et nos assiettes brunch.',
       followInstagram: 'Suivre @yoursbrunchcafe',
       rights: 'Tous droits réservés.',
       backToTop: 'Haut de page',
@@ -409,7 +437,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     langName: 'العربية',
     nav: {
       menu: 'القائمة',
-      about: 'عن المقهى',
+      about: 'قصتنا',
       reviews: 'التقييمات',
       visit: 'الموقع',
       moreOptions: 'القائمة والخيارات',
@@ -419,104 +447,109 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       navigation: 'الأقسام',
     },
     hero: {
-      category: 'مقهى ومطعم برانش',
+      eyebrow: 'مقهى ومطعم برانش',
       city: 'سلا الجديدة، المغرب',
-      subtitlePrefix:
-        'صباحات هادئة، قهوة محضّرة بإتقان، وأطباق مغربية طازجة في سلا الجديدة. استمتع بالجلسة الداخلية أو التراس الخارجي يومياً حتى الساعة',
-      viewMenu: 'تصفّح القائمة',
-      openMaps: 'افتح في خرائط جوجل',
-      cardEyebrow: 'سلا الجديدة · المغرب',
-      cardTitle: 'معلومات المقهى',
-      addressLabel: 'العنوان',
-      hoursLabel: 'أوقات العمل والخدمة',
-      hoursValuePrefix: 'جلسة داخلية وتراس · مفتوح يومياً حتى',
-      priceRangeLabel: 'الأسعار',
-      priceRangeValue: '22–40 درهم للطبق',
-      ratingLabel: 'تقييم جوجل',
+      tagline: 'إسبريسو دافئ، مقيلات مغربية ساخنة وصباحات هادئة.',
+      subtitle:
+        'مقهى ومطعم برانش راقٍ في سلا الجديدة للاتيه المخملي، الفطور المتكامل، وأطباق المقيلة المميزة في جلسة داخلية أو على التراس المشمس.',
+      viewMenu: 'افتح القائمة',
+      openMaps: 'الاتجاهات',
+      hoursShort: 'مفتوح يومياً حتى',
+      addressShort: 'سلا الجديدة · X7X8+FF',
+      ratingShort: 'تقييم جوجل',
       reviewsWord: 'تقييم',
-      terraceNote: 'تحضير طازج عند الطلب · جلسة داخلية وتراس خارجي',
     },
     menu: {
-      title: 'القائمة',
-      subtitle: 'تُحضّر طازجة عند الطلب · الأسعار بالدرهم المغربي (DH)',
-      all: 'الكل',
-      searchPlaceholder: 'ابحث في القائمة...',
+      eyebrow: 'المطبخ وركن الإسبريسو',
+      title: 'Yours Brunch Menu',
+      subtitle: 'اضغط أو اسحب الزاوية لتقليب الصفحات · الأسعار بالدرهم (DH)',
+      searchPlaceholder: 'ابحث عن أي طبق أو مشروب...',
       available: 'متوفر · داخل المقهى',
       unavailable: 'غير متوفر حالياً',
-      details: 'التفاصيل',
       askServer: 'اسأل النادل',
+      prevPage: 'السابق',
+      nextPage: 'التالي',
+      pageLabel: 'صفحة',
+      closeMenu: 'إغلاق القائمة',
+      openMenu: 'فتح القائمة',
+      coverSubtitle: 'مقهى ومطعم برانش · سلا الجديدة',
+      openCoverHint: 'اضغط أو اسحب الزاوية للفتح',
+      backCoverTitle: 'شكراً لزيارتكم',
+      backCoverSubtitle: 'مفتوح يومياً حتى 11:00 مساءً · X7X8+FF، سلا الجديدة',
+      reopenCoverHint: 'اضغط أو اسحب لإعادة فتح القائمة',
+      welcomeTitle: 'مرحباً بكم في مائدتنا',
+      welcomeNote:
+        'كل طبق وقهوة وعصير طازج يُحضّر عند الطلب. اختر قسماً أو اقلب الصفحة للتصفح.',
+      contentsTitle: 'الأقسام',
+      continuedLabel: 'تتمة',
+      swipeHintMobile: 'اسحب الزاوية أو مرّر لتقليب الصفحات',
+      arrowsHintDesktop: 'اسحب زاوية الصفحة أو استخدم الأسهم للتقليب',
+      searchResultsTitle: 'نتائج البحث',
       noMatchTitle: 'لم يتم العثور على أطباق مطابقة',
       noMatchPrefix: 'لا توجد نتائج للبحث عن',
-      resetFilter: 'إعادة الضبط',
+      resetFilter: 'العودة إلى القائمة',
       categoryNames: {
-        'm9ila-house': 'مقيلة الدار والكفتة',
-        'm9ila-seafood': 'مقيلة فواكه البحر',
-      },
-      itemDescriptions: {
-        'yours-m9ila':
-          'الطبق المميز لمقهى Yours Brunch and Cafe. بيض بلدي ساخن في صلصة طماطم متبّلة بالأعشاب المغربية وتتبيلة الدار، يُقدّم ساخناً مع خبز طازج.',
-        'm9ila-kefta':
-          'مقيلة تقليدية بكرات لحم البقر المفروم (الكفتة) المتبّلة على الطريقة المغربية، مطهوة على نار هادئة مع الشرمولة والثوم والكمون والقزبر الطازج.',
-        'm9ila-calamar':
-          'كالامار طري مطهو في زيت الزيتون البكر مع الثوم الطازج والبقدونس والليمون والفلفل الأحمر والتوابل المغربية اللذيذة.',
-        'm9ila-crevette':
-          'روبيان وردي طازج مطهو بإتقان في مقيلة ساخنة بزيت الزيتون والثوم والفلفل الخفيف وصلصة الشرمولة والأعشاب العطرية.',
-        'm9ila-bouzroug':
-          'طبق مغربي ساحلي أصيل: بلح البحر الطازج (بوزروك) مطهو في صلصة شرمولة غنية بالتوابل مع الكمون والثوم والقزبر والليمون.',
-        'm9ila-mix':
-          'المقيلة الملكية التي تجمع بين الكالامار الطري والروبيان اللذيذ وكرات الكفتة المتبّلة في صلصة شرمولة عطرية غنية.',
+        'coffee-hot-iced': 'Coffee Hot & Iced',
+        'fresh-cold-drinks': 'Fresh & Cold Drinks',
+        'sweet-cold-drinks': 'Sweet & Cold Drinks',
+        'bubble-boba-tea': 'Bubble & Boba Tea',
+        breakfast: 'Breakfast',
+        omelette: 'Omelette',
+        m9ila: 'M9ila',
+        bagel: 'Bagel',
+        toast: 'Toast',
+        'toast-sandwich': 'Toast Sandwich',
       },
     },
     modal: {
-      preparedFresh: 'يُحضّر طازجاً عند الطلب · داخل المقهى',
+      preparedFresh: 'يُحضّر طازجاً عند الطلب · الجلسة الداخلية والتراس',
       unavailable: 'غير متوفر حالياً',
       close: 'إغلاق',
       closeAria: 'إغلاق تفاصيل الطبق',
     },
     about: {
-      philosophyLabel: 'فلسفتنا وضيافتنا',
-      philosophyTitle: 'صباحات هادئة ومائدة تجمع الأحبة.',
+      eyebrow: 'الأجواء والحرفية',
+      title: 'مُصمّم لصباحات هادئة ومائدة تجمع الأحبة.',
+      intro:
+        'من أول فنجان إسبريسو في الصباح حتى أحاديث المساء حول المقيلات الساخنة، يجمع Yours Brunch بين الدفء الراقي والضيافة المغربية الأصيلة.',
       philosophyQuote:
-        '«البرانش أكثر من مجرد وجبة؛ إنه وقت للهدوء، ولقاء الأصدقاء، والاستمتاع بقهوة دافئة وتذوّق أطباق شهية في سلا الجديدة.»',
+        '«البرانش أكثر من مجرد وجبة؛ إنه وقت للهدوء، ولقاء الأصدقاء، والاستمتاع بقهوة دافئة وتذوّق أطباق طازجة في سلا الجديدة.»',
       categoryLabel: 'الفئة',
-      locationLabel: 'الموقع',
+      locationLabel: 'العنوان',
       scheduleLabel: 'ساعات العمل',
       dailyUntil: 'يومياً حتى',
-      aboutLabel: 'عن Yours Brunch and Cafe',
-      aboutIntro:
-        'يرحّب بكم مقهى Yours Brunch and Cafe لقضاء صباحات هادئة وأوقات استرخاء ممتعة. سواء جئت لقهوتك اليومية أو لطبق مقيلة طازج أو لبرانش مع الأصدقاء، يوفّر لك التراس والجلسة الداخلية أجواءً مثالية.',
-      pillars: [
+      storyCards: [
         {
           index: '01',
-          title: 'القهوة والمشروبات المميزة',
+          kicker: 'ركن الإسبريسو',
+          title: 'قهوة مختصة ولاتيه مخملي',
           description:
-            'لاتيه ناعم، إسبريسو غني، ومشروبات محضّرة بعناية لبداية مثالية ليومك.',
+            'إسبريسو متوازن، لاتيه ناعم، قهوة مثلجة، وشاي مغربي تقليدي يُحضّر عند الطلب.',
+          detail: 'تحضير طازج طوال اليوم',
         },
         {
           index: '02',
-          title: 'برانش حلو ومالح',
+          kicker: 'مطبخ الصباح',
+          title: 'مقيلة ساخنة وفطور متكامل',
           description:
-            'أطباق مالحة طازجة، مقيلة مغربية تقليدية، وخيارات برانش شهية تُحضّر عند الطلب.',
+            'مقيلات مغربية ساخنة، فطور فاسي وشمالي، بيغل طازج وتوست شهي.',
+          detail: 'تُحضّر طازجة عند الطلب',
         },
         {
           index: '03',
-          title: 'أجواء دافئة ومرحّبة',
+          kicker: 'المكان',
+          title: 'جلسة داخلية دافئة وتراس مشمس',
           description:
-            'ديكور أنيق، طاقم لطيف ومهتم، وجلسات مريحة في الداخل وعلى التراس الخارجي.',
-        },
-        {
-          index: '04',
-          title: 'مكان لمشاركة اللحظات الجميلة',
-          description:
-            'الوجهة المثالية في سلا الجديدة للقاء الأصدقاء أو الاستمتاع بفطور هادئ أو جلسة مسائية.',
+            'ديكور أنيق، إضاءة دافئة هادئة، طاقم لطيف، وتراس خارجي مريح طوال اليوم.',
+          detail: 'جلسة داخلية وتراس خارجي',
         },
       ],
-      galleryLabel: 'معرض الصور',
+      galleryLabel: 'لحظات من المقهى',
     },
     reviews: {
-      label: 'تقييمات جوجل',
+      label: 'آراء الضيوف',
       basedOnPrefix: 'استناداً إلى',
-      basedOnSuffix: 'تقييماً منشوراً للزبائن في سلا الجديدة.',
+      basedOnSuffix: 'تقييماً منشوراً على جوجل في سلا الجديدة.',
       readAllPrefix: 'اقرأ جميع التقييمات',
       readAllSuffix: 'على خرائط جوجل',
       quote:
@@ -536,10 +569,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       title: 'زورونا في سلا الجديدة',
       subtitle:
         'انضم إلينا لقهوتك الصباحية، أو لبرانش هادئ مع الأصدقاء، أو لوجبة مسائية شهية.',
+      infoTitle: 'ساعات العمل والموقع',
       locationLabel: 'الموقع ورمز Plus Code',
-      directMaps: 'رابط مباشر على خرائط جوجل: Yours Brunch and Cafe',
+      directMaps: 'خرائط جوجل: Yours Brunch and Cafe',
       hoursLabel: 'ساعات العمل',
-      openDailyPrefix: 'مفتوح يومياً · وقت الإغلاق المعلن',
+      openDailyPrefix: 'مفتوح يومياً · وقت الإغلاق',
       hoursNotice:
         'وقت الإغلاق المعلن هو الساعة 11:00 مساءً. يُرجى التأكد من الأوقات الكاملة مع إدارة المقهى.',
       phoneLabel: 'الهاتف والاستفسارات',
@@ -551,7 +585,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       openDailyUntil: 'مفتوح يومياً حتى',
       instagramEyebrow: 'إنستغرام الرسمي',
       instagramDescription:
-        'تابع عروضنا اليومية وأطباقنا الطازجة وآخر أخبار المقهى.',
+        'تابع أطباقنا اليومية وفناجين القهوة الطازجة وآخر أخبار المقهى.',
       followInstagram: 'تابع @yoursbrunchcafe',
       rights: 'جميع الحقوق محفوظة.',
       backToTop: 'العودة للأعلى',

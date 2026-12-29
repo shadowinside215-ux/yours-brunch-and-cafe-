@@ -13,7 +13,7 @@ import { AdminDashboard } from './components/AdminDashboard';
 const AppContent: React.FC = () => {
   const { currentView, setCurrentView, isLoading } = useApp();
 
-  // Hidden keyboard trigger for admin system: Ctrl+Shift+A or Cmd+Shift+A
+  // Hidden keyboard trigger for admin dashboard: Ctrl+Shift+A or Cmd+Shift+A
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
@@ -27,11 +27,11 @@ const AppContent: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#090909] flex flex-col items-center justify-center p-6 text-center">
-        <p className="font-serif text-3xl font-semibold text-[#F5E2AC] gold-text-glow">
-          Yours Brunch and Cafe
+      <div className="min-h-screen bg-[#1A110C] flex flex-col items-center justify-center p-6 text-center">
+        <p className="font-serif text-3xl font-semibold text-[#E8CF9C] brass-text-glow">
+          Yours Brunch
         </p>
-        <p className="text-xs text-[#B5AD9B] mt-2">Salé El Jadida, Morocco</p>
+        <p className="text-xs text-[#CFC2B2] mt-2">Salé El Jadida, Morocco</p>
       </div>
     );
   }
@@ -41,7 +41,7 @@ const AppContent: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#090909] text-[#F4EFE3] flex flex-col selection:bg-[#E8CF8A] selection:text-[#090909]">
+    <div className="min-h-screen bg-[#1A110C] text-[#FAF4EB] flex flex-col selection:bg-[#C26A3E] selection:text-[#FAF6F0]">
       <Navbar />
       <main className="flex-1">
         <Hero />

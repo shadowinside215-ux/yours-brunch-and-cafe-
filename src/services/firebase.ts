@@ -111,12 +111,12 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
 
 // Local Storage Keys for Persistence when Firebase is unconfigured or offline
 const STORAGE_KEYS = {
-  BUSINESS: 'yours_brunch_business_settings_v4',
-  WEBSITE: 'yours_brunch_website_settings_v4',
-  CATEGORIES: 'yours_brunch_categories_v4',
-  ITEMS: 'yours_brunch_menu_items_v4',
-  GALLERY: 'yours_brunch_gallery_v4',
-  DEMO_AUTH: 'yours_brunch_demo_auth_v4',
+  BUSINESS: 'yours_brunch_business_settings_v6',
+  WEBSITE: 'yours_brunch_website_settings_v6',
+  CATEGORIES: 'yours_brunch_categories_v6',
+  ITEMS: 'yours_brunch_menu_items_v6',
+  GALLERY: 'yours_brunch_gallery_v6',
+  DEMO_AUTH: 'yours_brunch_demo_auth_v6',
 };
 
 // Data Layer APIs with Seamless Firebase Sync + Offline Demo Storage

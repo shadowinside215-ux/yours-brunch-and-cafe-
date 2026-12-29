@@ -37,7 +37,6 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close 3-dots menu on outside click or Escape key
   useEffect(() => {
     if (!menuOpen) return;
     const handleClickOutside = (e: MouseEvent) => {
@@ -78,7 +77,7 @@ export const Navbar: React.FC = () => {
     }
     const target = document.querySelector(href);
     if (target) {
-      const top = target.getBoundingClientRect().top + window.scrollY - 92;
+      const top = target.getBoundingClientRect().top + window.scrollY - 84;
       window.scrollTo({ top, behavior: 'smooth' });
     }
   };
@@ -87,35 +86,33 @@ export const Navbar: React.FC = () => {
     <header
       className={`sticky top-0 z-40 transition-colors duration-200 border-b ${
         isScrolled
-          ? 'bg-[#090909]/95 backdrop-blur-md border-[#27241D]'
-          : 'bg-[#090909] border-transparent'
+          ? 'bg-[#1A110C]/95 backdrop-blur-md border-[#332219]'
+          : 'bg-[#1A110C] border-transparent'
       }`}
     >
-      {/* Keep physical top-left placement for the glowing logo in all languages */}
       <div
         dir="ltr"
-        className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 h-[88px] flex items-center justify-between gap-6"
+        className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 h-[82px] flex items-center justify-between gap-8"
       >
-        {/* Zone 1: Bigger Glowing Light-Gold Logo (Top Left Only) */}
+        {/* Zone 1: Top-Left Glowing Brass Logo & Wordmark */}
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, '#home')}
-          className="flex items-center gap-3.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5E2AC] rounded-full group"
+          className="flex items-center gap-3.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CF9C] rounded-full group"
         >
           <div className="relative shrink-0">
-            {/* Soft radial light-gold ambient glow behind the logo */}
             <div
               aria-hidden="true"
-              className="absolute -inset-2 rounded-full pointer-events-none opacity-85 group-hover:opacity-100 transition-opacity duration-300"
+              className="absolute -inset-1.5 rounded-full pointer-events-none opacity-85 group-hover:opacity-100 transition-opacity"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(245, 226, 172, 0.45) 0%, rgba(232, 207, 138, 0.16) 52%, rgba(9, 9, 9, 0) 75%)',
+                  'radial-gradient(circle, rgba(232, 207, 156, 0.42) 0%, rgba(212, 175, 106, 0.14) 55%, rgba(26, 17, 12, 0) 76%)',
               }}
             />
-            <div className="relative h-16 w-16 sm:h-[68px] sm:w-[68px] rounded-full bg-[#F7F1E1] border-2 border-[#F5E2AC] flex items-center justify-center p-1.5 logo-gold-glow transition-transform duration-300 group-hover:scale-[1.03]">
+            <div className="relative h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-[#FAF6F0] border-2 border-[#E8CF9C] flex items-center justify-center p-1.5 brass-glow transition-transform duration-200 group-hover:scale-[1.03]">
               <img
                 src={businessSettings.logoUrl || '/yours-logo.png'}
-                alt={businessSettings.name || 'Yours Brunch and Cafe'}
+                alt="Yours Brunch"
                 className="h-full w-auto object-contain"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/yours-logo.png';
@@ -123,12 +120,12 @@ export const Navbar: React.FC = () => {
               />
             </div>
           </div>
-          <span className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#F5E2AC] gold-text-glow whitespace-nowrap shrink-0">
+          <span className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#FAF4EB] brass-text-glow whitespace-nowrap shrink-0">
             Yours Brunch
           </span>
         </a>
 
-        {/* Zone 2: Primary Navigation */}
+        {/* Zone 2: Clean Single-Line Navigation */}
         <nav
           dir={language === 'ar' ? 'rtl' : 'ltr'}
           className="hidden md:flex items-center gap-8"
@@ -141,8 +138,8 @@ export const Navbar: React.FC = () => {
               onClick={(e) => handleNavClick(e, link.href)}
               className={`text-sm font-medium tracking-[0.01em] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
                 activeSection === link.id
-                  ? 'text-[#F5E2AC] border-[#E8CF8A]'
-                  : 'text-[#B5AD9B] border-transparent hover:text-[#F4EFE3] hover:border-[#E8CF8A]/40'
+                  ? 'text-[#E8CF9C] border-[#C26A3E]'
+                  : 'text-[#CFC2B2] border-transparent hover:text-[#FAF4EB] hover:border-[#D4AF6A]/45'
               }`}
             >
               {link.name}
@@ -150,15 +147,15 @@ export const Navbar: React.FC = () => {
           ))}
         </nav>
 
-        {/* Zone 3: 3-Dots Menu Trigger (replaces Get Directions) */}
+        {/* Zone 3: Tactile 3-Dots Menu Trigger (Languages + Directions + Call) */}
         <div ref={dropdownRef} className="relative flex items-center shrink-0">
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className={`h-11 w-11 rounded-lg border flex items-center justify-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5E2AC] ${
+            className={`h-11 w-11 rounded-lg border flex items-center justify-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CF9C] ${
               menuOpen
-                ? 'bg-[#E8CF8A] text-[#090909] border-[#F5E2AC] gold-glow'
-                : 'bg-[#141310] text-[#F5E2AC] border-[#E8CF8A]/45 hover:border-[#F5E2AC] hover:bg-[#1C1A15] gold-glow-soft'
+                ? 'bg-[#C26A3E] text-[#FAF6F0] border-[#E8CF9C]'
+                : 'bg-[#251812] text-[#E8CF9C] border-[#D4AF6A]/40 hover:border-[#E8CF9C] hover:bg-[#312018]'
             }`}
             aria-label={t.nav.moreOptions}
             aria-haspopup="menu"
@@ -167,16 +164,15 @@ export const Navbar: React.FC = () => {
             <MoreVertical className="w-5 h-5" />
           </button>
 
-          {/* 3-Dots Dropdown Menu */}
           {menuOpen && (
             <div
               dir={language === 'ar' ? 'rtl' : 'ltr'}
               role="menu"
-              className="absolute right-0 top-[calc(100%+12px)] w-64 sm:w-72 rounded-xl bg-[#121210] border border-[#E8CF8A]/45 gold-glow shadow-2xl overflow-hidden z-50"
+              className="absolute right-0 top-[calc(100%+12px)] w-64 sm:w-72 rounded-xl bg-[#221610] border border-[#D4AF6A]/40 shadow-[0_24px_55px_-12px_rgba(0,0,0,0.75)] overflow-hidden z-50"
             >
               {/* Mobile-only Section Links */}
-              <div className="md:hidden p-3 border-b border-[#27241D]">
-                <p className="px-2.5 pb-1.5 text-[11px] font-medium tracking-wide text-[#B5AD9B]">
+              <div className="md:hidden p-3 border-b border-[#34231A]">
+                <p className="px-2.5 pb-1.5 text-[11px] font-medium tracking-wide text-[#BFAEA0]">
                   {t.nav.navigation}
                 </p>
                 <div className="grid grid-cols-2 gap-1">
@@ -188,8 +184,8 @@ export const Navbar: React.FC = () => {
                       onClick={(e) => handleNavClick(e, link.href)}
                       className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                         activeSection === link.id
-                          ? 'bg-[#1C1A15] text-[#F5E2AC]'
-                          : 'text-[#F4EFE3] hover:bg-[#171613]'
+                          ? 'bg-[#312018] text-[#E8CF9C]'
+                          : 'text-[#FAF4EB] hover:bg-[#2B1C15]'
                       }`}
                     >
                       {link.name}
@@ -199,8 +195,8 @@ export const Navbar: React.FC = () => {
               </div>
 
               {/* Language Switcher: English, French, Arabic */}
-              <div className="p-3 border-b border-[#27241D]">
-                <div className="px-2.5 pb-2 flex items-center gap-2 text-[11px] font-medium tracking-wide text-[#E8CF8A]">
+              <div className="p-3 border-b border-[#34231A]">
+                <div className="px-2.5 pb-2 flex items-center gap-2 text-[11px] font-semibold tracking-wide text-[#D4AF6A]">
                   <Globe className="w-3.5 h-3.5 shrink-0" />
                   <span>{t.nav.language}</span>
                 </div>
@@ -219,16 +215,16 @@ export const Navbar: React.FC = () => {
                         }}
                         className={`w-full px-3 py-2 rounded-lg text-sm flex items-center justify-between transition-colors cursor-pointer ${
                           isActive
-                            ? 'bg-[#E8CF8A]/15 text-[#F5E2AC] font-semibold border border-[#E8CF8A]/45'
-                            : 'text-[#F4EFE3] hover:bg-[#171613] border border-transparent'
+                            ? 'bg-[#C26A3E]/25 text-[#E8CF9C] font-semibold border border-[#D4AF6A]/45'
+                            : 'text-[#FAF4EB] hover:bg-[#2B1C15] border border-transparent'
                         }`}
                       >
                         <span>{lang.label}</span>
                         <span className="flex items-center gap-1.5 text-xs">
-                          <span className={isActive ? 'text-[#F5E2AC]' : 'text-[#B5AD9B]'}>
+                          <span className={isActive ? 'text-[#E8CF9C]' : 'text-[#BFAEA0]'}>
                             {lang.short}
                           </span>
-                          {isActive && <Check className="w-3.5 h-3.5 text-[#F5E2AC]" />}
+                          {isActive && <Check className="w-3.5 h-3.5 text-[#E8CF9C]" />}
                         </span>
                       </button>
                     );
@@ -236,15 +232,15 @@ export const Navbar: React.FC = () => {
                 </div>
               </div>
 
-              {/* Quick Actions: Get Directions & Call Café */}
-              <div className="p-3 space-y-2 bg-[#0D0D0B]">
+              {/* Quick Actions */}
+              <div className="p-3 space-y-2 bg-[#1A110C]">
                 <a
                   href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   role="menuitem"
                   onClick={() => setMenuOpen(false)}
-                  className="w-full inline-flex items-center justify-between px-3.5 py-2.5 bg-[#E8CF8A] hover:bg-[#F5E2AC] text-[#090909] text-xs font-semibold rounded-lg transition-colors gold-glow-soft"
+                  className="btn-3d-primary w-full inline-flex items-center justify-between px-3.5 py-2.5 text-[#FAF6F0] text-xs font-semibold rounded-lg"
                 >
                   <span>{t.nav.getDirections}</span>
                   <ArrowUpRight className="w-4 h-4 shrink-0" />
@@ -254,13 +250,13 @@ export const Navbar: React.FC = () => {
                   href={`tel:${cleanPhone}`}
                   role="menuitem"
                   onClick={() => setMenuOpen(false)}
-                  className="w-full inline-flex items-center justify-between px-3.5 py-2.5 bg-[#171613] hover:bg-[#22201A] text-[#F4EFE3] border border-[#27241D] hover:border-[#E8CF8A]/40 text-xs font-medium rounded-lg transition-colors"
+                  className="w-full inline-flex items-center justify-between px-3.5 py-2.5 bg-[#251812] hover:bg-[#312018] text-[#FAF4EB] border border-[#34231A] hover:border-[#D4AF6A]/40 text-xs font-medium rounded-lg transition-colors"
                 >
                   <span className="inline-flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-[#E8CF8A] shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-[#D4AF6A] shrink-0" />
                     <span>{t.nav.callUs}</span>
                   </span>
-                  <span dir="ltr" className="text-[#B5AD9B] tabular-nums">
+                  <span dir="ltr" className="text-[#CFC2B2] tabular-nums">
                     {phone}
                   </span>
                 </a>
