@@ -48,10 +48,10 @@ export const Hero: React.FC = () => {
     <section
       ref={sectionRef}
       id="home"
-      className="relative w-full md:aspect-[16/9] bg-[#140C08] text-[#FAF4EB] border-b border-[#332219] overflow-hidden perspective-stage"
+      className="relative w-full min-h-[calc(100svh-82px)] flex flex-col md:block md:min-h-0 md:aspect-[16/9] bg-[#1A110C] text-[#FAF4EB] border-b border-[#332219] overflow-hidden perspective-stage"
     >
       {/* Full-Bleed Exact 16:9 Storefront Video Stage */}
-      <div className="relative w-full aspect-[16/9] md:absolute md:inset-0 md:aspect-auto overflow-hidden">
+      <div className="relative w-full aspect-[16/9] shrink-0 md:absolute md:inset-0 md:aspect-auto overflow-hidden bg-[#1A110C]">
         <motion.div
           className="w-full h-full"
           style={
@@ -79,19 +79,19 @@ export const Hero: React.FC = () => {
           />
         </motion.div>
 
-        {/* Bottom & Left Scrims keep the glowing 'Yours brunch' storefront sign completely unobstructed */}
+        {/* Warm espresso brown scrims keep the glowing 'Yours brunch' storefront sign unobstructed */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#140C08] via-[#140C08]/40 to-[#140C08]/12"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A110C] via-[#1A110C]/42 to-[#1A110C]/10"
         />
         <div
           aria-hidden="true"
-          className="hidden md:block pointer-events-none absolute inset-0 bg-gradient-to-r from-[#140C08]/82 via-[#140C08]/28 to-transparent"
+          className="hidden md:block pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1A110C]/82 via-[#1A110C]/28 to-transparent"
         />
       </div>
 
-      {/* Foreground Brand Title, CTAs & Café Facts anchored along the lower band */}
-      <div className="relative z-10 w-full md:h-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 pt-5 pb-8 md:pt-8 md:pb-8 lg:pb-11 flex flex-col justify-end">
+      {/* Foreground Brand Title, CTAs & Café Facts — covers entire mobile viewport in warm espresso brown */}
+      <div className="relative z-10 flex-1 w-full bg-[#1A110C] md:bg-transparent md:h-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 pt-6 pb-9 md:pt-8 md:pb-8 lg:pb-11 flex flex-col justify-between md:justify-end">
         <motion.div
           style={
             prefersReduced
@@ -106,9 +106,9 @@ export const Hero: React.FC = () => {
                   willChange: 'transform, opacity',
                 }
           }
-          className="w-full"
+          className="w-full flex-1 md:flex-none flex flex-col justify-between md:justify-end"
         >
-          <div className="max-w-xl text-start space-y-2.5 sm:space-y-3.5">
+          <div className="max-w-xl text-start space-y-3 sm:space-y-3.5 my-auto md:my-0">
             <p className="text-[11px] sm:text-xs font-semibold tracking-wide text-[#E8CF9C]">
               <span>{t.hero.eyebrow}</span>
               <span className="mx-2 text-[#C26A3E]" aria-hidden="true">
@@ -120,7 +120,7 @@ export const Hero: React.FC = () => {
             <h1
               dir="ltr"
               className="font-serif font-semibold text-[#FAF4EB] tracking-[-0.025em] leading-[0.98] text-balance drop-shadow-[0_6px_26px_rgba(12,6,3,0.75)]"
-              style={{ fontSize: 'clamp(2.4rem, 5.2vw, 4.85rem)' }}
+              style={{ fontSize: 'clamp(2.65rem, 5.2vw, 4.85rem)' }}
             >
               Yours <span className="italic font-normal text-[#E8CF9C] brass-text-glow">Brunch</span>
             </h1>
@@ -134,7 +134,7 @@ export const Hero: React.FC = () => {
             </p>
 
             {/* Tactile 3D CTAs */}
-            <div className="pt-2 sm:pt-3 flex flex-wrap items-center gap-3 sm:gap-3.5">
+            <div className="pt-2.5 sm:pt-3 flex flex-wrap items-center gap-3 sm:gap-3.5">
               <button
                 type="button"
                 onClick={scrollToMenu}
@@ -157,7 +157,7 @@ export const Hero: React.FC = () => {
           </div>
 
           {/* Unboxed Hairline Café Facts Row */}
-          <div className="mt-6 md:mt-7 lg:mt-9 pt-4 border-t border-[#FAF4EB]/20 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs sm:text-sm text-[#E5DACB]">
+          <div className="mt-8 md:mt-7 lg:mt-9 pt-4 border-t border-[#FAF4EB]/20 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs sm:text-sm text-[#E5DACB]">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="text-[#FAF4EB] font-medium">{t.hero.hoursShort}</span>
               <span dir="ltr" className="text-[#E8CF9C] font-semibold tabular-nums">

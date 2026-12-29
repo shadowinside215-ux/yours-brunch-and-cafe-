@@ -1,15 +1,7 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
-import { SITE_PHOTO_SLOTS } from '../config/siteConfig';
-import { X, ChevronLeft, ChevronRight, Coffee, Flame, Sun } from 'lucide-react';
-import { Scroll3DPlane, Scroll3DReveal, Tilt3DCard } from './Scroll3D';
-
-const STORY_ICONS = [Coffee, Flame, Sun];
-const STORY_PHOTO_KEYS = [
-  SITE_PHOTO_SLOTS.storyEspressoBar,
-  SITE_PHOTO_SLOTS.storyMorningKitchen,
-  SITE_PHOTO_SLOTS.storySunlitTerrace,
-];
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Scroll3DPlane } from './Scroll3D';
 
 export const AboutSection: React.FC = () => {
   const { businessSettings, gallery, activeLightboxIndex, setActiveLightboxIndex, t } = useApp();
@@ -43,30 +35,39 @@ export const AboutSection: React.FC = () => {
       />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
-        {/* Top Editorial Intro */}
-        <Scroll3DReveal className="max-w-3xl text-start mb-14 lg:mb-16">
-          <p className="text-xs font-semibold tracking-wide text-[#D4AF6A] mb-3">
-            {t.about.eyebrow}
-          </p>
-          <h2
-            className="font-serif font-semibold text-[#FAF4EB] tracking-[-0.02em] leading-[1.08] text-balance"
-            style={{ fontSize: 'clamp(2.25rem, 3.8vw, 3.5rem)' }}
-          >
-            {t.about.title}
-          </h2>
-          <p className="mt-4 text-[15px] sm:text-base text-[#CFC2B2] leading-relaxed">
-            {t.about.intro}
-          </p>
-        </Scroll3DReveal>
-
-        {/* Scroll-Driven 3D Z-Axis Storytelling Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column: Floating 3D Philosophy Monolith */}
-          <div className="lg:col-span-5">
+        {/* Balanced 2-Column Editorial Story & Philosophy Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left Column: Editorial Intro */}
+          <div className="lg:col-span-6">
             <Scroll3DPlane
               rotateXRange={[8, -6]}
-              rotateYRange={[-4, 3]}
-              yRange={[36, -28]}
+              rotateYRange={[-3, 3]}
+              yRange={[30, -24]}
+              scaleRange={[0.94, 0.96]}
+            >
+              <div className="text-start max-w-xl">
+                <p className="text-xs font-semibold tracking-wide text-[#D4AF6A] mb-3">
+                  {t.about.eyebrow}
+                </p>
+                <h2
+                  className="font-serif font-semibold text-[#FAF4EB] tracking-[-0.02em] leading-[1.08] text-balance"
+                  style={{ fontSize: 'clamp(2.25rem, 3.8vw, 3.5rem)' }}
+                >
+                  {t.about.title}
+                </h2>
+                <p className="mt-5 text-[15px] sm:text-base text-[#CFC2B2] leading-relaxed">
+                  {t.about.intro}
+                </p>
+              </div>
+            </Scroll3DPlane>
+          </div>
+
+          {/* Right Column: Floating 3D Philosophy Monolith */}
+          <div className="lg:col-span-6">
+            <Scroll3DPlane
+              rotateXRange={[8, -6]}
+              rotateYRange={[3, -3]}
+              yRange={[40, -30]}
               scaleRange={[0.94, 0.96]}
             >
               <div className="rounded-2xl bg-gradient-to-br from-[#2C1D15] via-[#221610] to-[#1A110C] border border-[#D4AF6A]/35 p-8 sm:p-10 text-start space-y-7 shadow-[0_28px_60px_-20px_rgba(0,0,0,0.65)] relative overflow-hidden">
@@ -106,68 +107,6 @@ export const AboutSection: React.FC = () => {
                 </div>
               </div>
             </Scroll3DPlane>
-          </div>
-
-          {/* Right Column: Stacked 3D Perspective Atmosphere Cards */}
-          <div className="lg:col-span-7 space-y-5">
-            {t.about.storyCards.map((card, idx) => {
-              const Icon = STORY_ICONS[idx % STORY_ICONS.length];
-              const photoUrl = STORY_PHOTO_KEYS[idx] || '';
-              return (
-                <Scroll3DPlane
-                  key={card.index}
-                  rotateXRange={[8, -6]}
-                  rotateYRange={[idx % 2 === 0 ? 4 : -4, idx % 2 === 0 ? -2 : 2]}
-                  yRange={[28 + idx * 12, -(20 + idx * 8)]}
-                  scaleRange={[0.94, 0.96]}
-                >
-                  <Tilt3DCard
-                    index={idx}
-                    sheenTone="dark"
-                    enableScroll={false}
-                    className="rounded-2xl bg-[#291B14] hover:bg-[#312018] border border-[#D4AF6A]/25 hover:border-[#D4AF6A]/55 overflow-hidden transition-colors shadow-[0_18px_42px_-16px_rgba(0,0,0,0.55)]"
-                  >
-                    <div className="grid grid-cols-1 sm:grid-cols-12 items-stretch">
-                      {/* Modular Photo Slot / Architectural Emblem Side */}
-                      <div className="sm:col-span-4 bg-gradient-to-br from-[#1C120D] to-[#2E1E16] border-b sm:border-b-0 sm:border-e border-[#D4AF6A]/18 flex flex-col items-center justify-center p-6 min-h-[140px]">
-                        {photoUrl ? (
-                          <img
-                            src={photoUrl}
-                            alt={card.title}
-                            referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover rounded-lg"
-                          />
-                        ) : (
-                          <div className="flex flex-col items-center text-center gap-3">
-                            <div className="h-12 w-12 rounded-xl bg-[#C26A3E]/20 border border-[#D4AF6A]/45 flex items-center justify-center text-[#E8CF9C]">
-                              <Icon className="w-5 h-5" />
-                            </div>
-                            <span className="text-[11px] font-semibold tracking-wide text-[#D4AF6A] tabular-nums">
-                              {card.index} · {card.kicker}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Story Content */}
-                      <div className="sm:col-span-8 p-6 sm:p-7 text-start flex flex-col justify-between">
-                        <div>
-                          <h3 className="font-serif text-2xl font-semibold text-[#FAF4EB] leading-snug">
-                            {card.title}
-                          </h3>
-                          <p className="mt-2 text-sm text-[#CFC2B2] leading-relaxed">
-                            {card.description}
-                          </p>
-                        </div>
-                        <p className="mt-4 pt-3 border-t border-[#D4AF6A]/15 text-xs font-medium text-[#E8CF9C]">
-                          {card.detail}
-                        </p>
-                      </div>
-                    </div>
-                  </Tilt3DCard>
-                </Scroll3DPlane>
-              );
-            })}
           </div>
         </div>
 
