@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { useApp } from '../context/AppContext';
 import { Search, X } from 'lucide-react';
-import { Scroll3DReveal } from './Scroll3D';
+import { Scroll3DReveal, Scroll3DMenuStage } from './Scroll3D';
 import { FlipMenuBook } from './FlipMenuBook';
 
 export const MenuSection: React.FC = () => {
@@ -144,87 +144,89 @@ export const MenuSection: React.FC = () => {
         </div>
 
         {/* PHYSICAL 3D HARDCOVER MENU BOOK OR LIVE SEARCH SHEET */}
-        {searchQuery.trim() ? (
-          <div className="max-w-[1040px] mx-auto rounded-2xl bg-gradient-to-br from-[#2E1D14] via-[#1C120C] to-[#261710] p-3 sm:p-4 shadow-[0_28px_60px_-20px_rgba(26,17,12,0.5)] border border-[#D4AF6A]/45">
-            <div className="min-h-[520px] bg-[#FBF7F0] rounded-xl p-6 sm:p-9 text-start border border-[#E2D4BF]">
-              <div className="flex items-center justify-between gap-4 pb-4 mb-6 border-b border-[#DFD0B9]">
-                <div>
-                  <p className="text-xs font-semibold text-[#C26A3E]">
-                    {t.menu.searchResultsTitle}
-                  </p>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1F140E]">
-                    “{searchQuery}” ({searchResults.length})
-                  </h3>
+        <Scroll3DMenuStage>
+          {searchQuery.trim() ? (
+            <div className="max-w-[1040px] mx-auto rounded-2xl bg-gradient-to-br from-[#2E1D14] via-[#1C120C] to-[#261710] p-3 sm:p-4 shadow-[0_28px_60px_-20px_rgba(26,17,12,0.5)] border border-[#D4AF6A]/45">
+              <div className="min-h-[520px] bg-[#FBF7F0] rounded-xl p-6 sm:p-9 text-start border border-[#E2D4BF]">
+                <div className="flex items-center justify-between gap-4 pb-4 mb-6 border-b border-[#DFD0B9]">
+                  <div>
+                    <p className="text-xs font-semibold text-[#C26A3E]">
+                      {t.menu.searchResultsTitle}
+                    </p>
+                    <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1F140E]">
+                      “{searchQuery}” ({searchResults.length})
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="px-4 py-2 bg-[#241812] hover:bg-[#C26A3E] text-[#FAF4EB] text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0"
+                  >
+                    {t.menu.resetFilter}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="px-4 py-2 bg-[#241812] hover:bg-[#C26A3E] text-[#FAF4EB] text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0"
-                >
-                  {t.menu.resetFilter}
-                </button>
-              </div>
 
-              {searchResults.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3.5">
-                  {searchResults.map((item) => {
-                    const catName =
-                      t.menu.categoryNames[item.category] ||
-                      categories.find((c) => c.id === item.category)?.name ||
-                      '';
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setSelectedDishModal(item)}
-                        className="w-full text-start group rounded-lg px-2.5 py-2 -mx-2.5 hover:bg-[#F3E9D8] transition-colors cursor-pointer"
-                      >
-                        <div className="flex items-baseline gap-2.5">
-                          <span className="font-serif text-xl font-semibold text-[#1F140E] group-hover:text-[#A8532B]">
-                            {item.name}
-                          </span>
-                          <span className="flex-1 border-b border-dotted border-[#CBBBA3] mb-1.5" />
-                          <span
-                            dir="ltr"
-                            className="text-sm font-bold text-[#A8532B] tabular-nums whitespace-nowrap"
-                          >
-                            {item.priceMAD !== null ? `${item.priceMAD} DH` : t.menu.askServer}
-                          </span>
-                        </div>
-                        <p className="text-[11px] font-medium text-[#8C7765] mt-0.5">{catName}</p>
-                        {item.description && item.description.trim().length > 0 && (
-                          <p className="mt-1 text-xs text-[#5F4D40] leading-relaxed">
-                            {item.description}
-                          </p>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="py-20 text-center">
-                  <p className="font-serif text-2xl font-semibold text-[#1F140E]">
-                    {t.menu.noMatchTitle}
-                  </p>
-                  <p className="text-sm text-[#6C5A4D] mt-2">
-                    {t.menu.noMatchPrefix} “{searchQuery}”.
-                  </p>
-                </div>
-              )}
+                {searchResults.length > 0 ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3.5">
+                    {searchResults.map((item) => {
+                      const catName =
+                        t.menu.categoryNames[item.category] ||
+                        categories.find((c) => c.id === item.category)?.name ||
+                        '';
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setSelectedDishModal(item)}
+                          className="w-full text-start group rounded-lg px-2.5 py-2 -mx-2.5 hover:bg-[#F3E9D8] transition-colors cursor-pointer"
+                        >
+                          <div className="flex items-baseline gap-2.5">
+                            <span className="font-serif text-xl font-semibold text-[#1F140E] group-hover:text-[#A8532B]">
+                              {item.name}
+                            </span>
+                            <span className="flex-1 border-b border-dotted border-[#CBBBA3] mb-1.5" />
+                            <span
+                              dir="ltr"
+                              className="text-sm font-bold text-[#A8532B] tabular-nums whitespace-nowrap"
+                            >
+                              {item.priceMAD !== null ? `${item.priceMAD} DH` : t.menu.askServer}
+                            </span>
+                          </div>
+                          <p className="text-[11px] font-medium text-[#8C7765] mt-0.5">{catName}</p>
+                          {item.description && item.description.trim().length > 0 && (
+                            <p className="mt-1 text-xs text-[#5F4D40] leading-relaxed">
+                              {item.description}
+                            </p>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="py-20 text-center">
+                    <p className="font-serif text-2xl font-semibold text-[#1F140E]">
+                      {t.menu.noMatchTitle}
+                    </p>
+                    <p className="text-sm text-[#6C5A4D] mt-2">
+                      {t.menu.noMatchPrefix} “{searchQuery}”.
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        ) : (
-          <FlipMenuBook
-            categories={categories}
-            menuItems={menuItems}
-            business={businessSettings}
-            t={t}
-            onSelectDish={setSelectedDishModal}
-            highlightedCategoryId={selectedCategoryId}
-            onActiveCategoriesChange={handleActiveCategoriesChange}
-            jumpRequest={jumpRequest}
-          />
-        )}
+          ) : (
+            <FlipMenuBook
+              categories={categories}
+              menuItems={menuItems}
+              business={businessSettings}
+              t={t}
+              onSelectDish={setSelectedDishModal}
+              highlightedCategoryId={selectedCategoryId}
+              onActiveCategoriesChange={handleActiveCategoriesChange}
+              jumpRequest={jumpRequest}
+            />
+          )}
+        </Scroll3DMenuStage>
       </div>
     </section>
   );

@@ -49,10 +49,10 @@ export const LocationContact: React.FC = () => {
           {/* Left Panel: Frosted Glassmorphic Hours & Contact Card */}
           <div className="lg:col-span-5">
             <Scroll3DPlane
-              rotateXRange={[7, -3]}
-              rotateYRange={[-3, 2]}
-              yRange={[24, -12]}
-              scaleRange={[0.97, 1]}
+              rotateXRange={[8, -6]}
+              rotateYRange={[-4, 3]}
+              yRange={[30, -24]}
+              scaleRange={[0.94, 0.96]}
               className="h-full"
             >
               <div className="glass-espresso rounded-2xl p-6 sm:p-8 h-full flex flex-col justify-between gap-8 text-start">
@@ -143,10 +143,10 @@ export const LocationContact: React.FC = () => {
           {/* Right Panel: 3D Scroll-Framed Interactive Map */}
           <div className="lg:col-span-7">
             <Scroll3DPlane
-              rotateXRange={[7, -3]}
-              rotateYRange={[3, -2]}
-              yRange={[24, -12]}
-              scaleRange={[0.97, 1]}
+              rotateXRange={[8, -6]}
+              rotateYRange={[4, -3]}
+              yRange={[42, -30]}
+              scaleRange={[0.94, 0.96]}
               className="h-full"
             >
               <div className="glass-espresso rounded-2xl overflow-hidden h-full min-h-[380px] lg:min-h-[460px] flex flex-col">

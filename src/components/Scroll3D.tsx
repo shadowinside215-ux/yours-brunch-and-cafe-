@@ -21,6 +21,12 @@ function useIsTouchDevice(): boolean {
   return isTouch;
 }
 
+const SPRING_CONFIG = {
+  stiffness: 120,
+  damping: 28,
+  mass: 0.4,
+};
+
 interface Scroll3DPlaneProps {
   children: React.ReactNode;
   className?: string;
@@ -28,18 +34,22 @@ interface Scroll3DPlaneProps {
   rotateYRange?: [number, number];
   yRange?: [number, number];
   scaleRange?: [number, number];
+  opacityRange?: [number, number];
 }
 
 /**
- * Scroll-linked 3D perspective plane using GPU-only transform interpolation.
+ * Bidirectional scrubbed 3D perspective plane using GPU-only transform + opacity interpolation.
+ * Enters smoothly from below, plateaus flat and crisp through the viewport center,
+ * exits cleanly at the top, and reverses seamlessly whenever scrolling back up.
  */
 export const Scroll3DPlane: React.FC<Scroll3DPlaneProps> = ({
   children,
   className = '',
-  rotateXRange = [9, -4],
-  rotateYRange = [-4, 4],
-  yRange = [36, -24],
-  scaleRange = [0.95, 1.02],
+  rotateXRange = [8, -6],
+  rotateYRange = [-3, 3],
+  yRange = [32, -26],
+  scaleRange = [0.94, 0.96],
+  opacityRange = [0.68, 0.72],
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
@@ -49,16 +59,29 @@ export const Scroll3DPlane: React.FC<Scroll3DPlaneProps> = ({
     offset: ['start end', 'end start'],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 26,
-    mass: 0.45,
-  });
+  const smoothProgress = useSpring(scrollYProgress, SPRING_CONFIG);
 
-  const rotateX = useTransform(smoothProgress, [0, 0.5, 1], [rotateXRange[0], 0, rotateXRange[1]]);
-  const rotateY = useTransform(smoothProgress, [0, 1], rotateYRange);
-  const y = useTransform(smoothProgress, [0, 1], yRange);
-  const scale = useTransform(smoothProgress, [0, 0.48, 1], [scaleRange[0], 1, scaleRange[1]]);
+  const rotateX = useTransform(
+    smoothProgress,
+    [0, 0.28, 0.72, 1],
+    [rotateXRange[0], 0, 0, rotateXRange[1]]
+  );
+  const rotateY = useTransform(
+    smoothProgress,
+    [0, 0.28, 0.72, 1],
+    [rotateYRange[0], 0, 0, rotateYRange[1]]
+  );
+  const y = useTransform(smoothProgress, [0, 0.28, 0.72, 1], [yRange[0], 0, 0, yRange[1]]);
+  const scale = useTransform(
+    smoothProgress,
+    [0, 0.28, 0.72, 1],
+    [scaleRange[0], 1, 1, scaleRange[1]]
+  );
+  const opacity = useTransform(
+    smoothProgress,
+    [0, 0.22, 0.78, 1],
+    [opacityRange[0], 1, 1, opacityRange[1]]
+  );
 
   if (prefersReduced) {
     return <div className={className}>{children}</div>;
@@ -73,8 +96,63 @@ export const Scroll3DPlane: React.FC<Scroll3DPlaneProps> = ({
           rotateY,
           y,
           scale,
+          opacity,
           transformStyle: 'preserve-3d',
-          willChange: 'transform',
+          willChange: 'transform, opacity',
+        }}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+};
+
+interface Scroll3DMenuStageProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * Tailored bidirectional 3D scroll wrapper for the interactive 3D menu book.
+ * Provides a weighted Z-depth entrance and exit while sitting completely flat (0deg / scale 1)
+ * across the central reading zone so page-flip dragging and click hit-testing stay 100% crisp.
+ */
+export const Scroll3DMenuStage: React.FC<Scroll3DMenuStageProps> = ({
+  children,
+  className = '',
+}) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 115,
+    damping: 28,
+    mass: 0.42,
+  });
+
+  const rotateX = useTransform(smoothProgress, [0, 0.18, 0.82, 1], [6, 0, 0, -5]);
+  const y = useTransform(smoothProgress, [0, 0.18, 0.82, 1], [30, 0, 0, -24]);
+  const scale = useTransform(smoothProgress, [0, 0.18, 0.82, 1], [0.95, 1, 1, 0.96]);
+  const opacity = useTransform(smoothProgress, [0, 0.15, 0.85, 1], [0.76, 1, 1, 0.8]);
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div ref={containerRef} className={`perspective-stage ${className}`}>
+      <motion.div
+        style={{
+          rotateX,
+          y,
+          scale,
+          opacity,
+          willChange: 'transform, opacity',
         }}
       >
         {children}
@@ -89,18 +167,19 @@ interface Tilt3DCardProps {
   onClick?: () => void;
   index?: number;
   sheenTone?: 'light' | 'dark';
+  enableScroll?: boolean;
 }
 
 /**
- * Tactile 3D menu card combining cursor-tracked rotateX/rotateY + dynamic specular sheen
- * on desktop, gracefully adapting to smooth scroll-driven 3D unfold on touch devices.
+ * Tactile 3D card combining cursor-tracked rotateX/rotateY + dynamic specular sheen
+ * on desktop with smooth bidirectional scroll-driven 3D motion across all viewports.
  */
 export const Tilt3DCard: React.FC<Tilt3DCardProps> = ({
   children,
   className = '',
   onClick,
-  index = 0,
   sheenTone = 'light',
+  enableScroll = true,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
@@ -112,11 +191,11 @@ export const Tilt3DCard: React.FC<Tilt3DCardProps> = ({
   const sheenX = useMotionValue(50);
   const sheenY = useMotionValue(30);
 
-  const hoverRotateX = useSpring(useTransform(pointerY, [-0.5, 0.5], [9, -9]), {
+  const hoverRotateX = useSpring(useTransform(pointerY, [-0.5, 0.5], [8, -8]), {
     stiffness: 240,
     damping: 22,
   });
-  const hoverRotateY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-9, 9]), {
+  const hoverRotateY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-8, 8]), {
     stiffness: 240,
     damping: 22,
   });
@@ -129,17 +208,15 @@ export const Tilt3DCard: React.FC<Tilt3DCardProps> = ({
 
   const { scrollYProgress } = useScroll({
     target: cardRef,
-    offset: ['start 98%', 'start 68%'],
+    offset: ['start end', 'end start'],
   });
 
-  const smoothScroll = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
-  });
+  const smoothScroll = useSpring(scrollYProgress, SPRING_CONFIG);
 
-  const scrollRotateX = useTransform(smoothScroll, [0, 1], [12, 0]);
-  const scrollY = useTransform(smoothScroll, [0, 1], [28, 0]);
-  const scrollOpacity = useTransform(smoothScroll, [0, 0.7, 1], [0.35, 0.94, 1]);
+  const scrollRotateX = useTransform(smoothScroll, [0, 0.26, 0.74, 1], [7, 0, 0, -5]);
+  const scrollY = useTransform(smoothScroll, [0, 0.26, 0.74, 1], [20, 0, 0, -16]);
+  const scrollScale = useTransform(smoothScroll, [0, 0.26, 0.74, 1], [0.96, 1, 1, 0.97]);
+  const scrollOpacity = useTransform(smoothScroll, [0, 0.2, 0.8, 1], [0.72, 1, 1, 0.76]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (prefersReduced || isTouch || !cardRef.current) return;
@@ -172,14 +249,14 @@ export const Tilt3DCard: React.FC<Tilt3DCardProps> = ({
     <div ref={cardRef} className="perspective-stage h-full">
       <motion.div
         style={{
-          rotateX: !isTouch && isHovered ? hoverRotateX : scrollRotateX,
+          rotateX: !isTouch && isHovered ? hoverRotateX : enableScroll ? scrollRotateX : 0,
           rotateY: !isTouch && isHovered ? hoverRotateY : 0,
-          y: !isTouch && isHovered ? -5 : scrollY,
-          opacity: scrollOpacity,
+          y: !isTouch && isHovered ? -4 : enableScroll ? scrollY : 0,
+          scale: !isTouch && isHovered ? 1.01 : enableScroll ? scrollScale : 1,
+          opacity: enableScroll ? scrollOpacity : 1,
           transformStyle: 'preserve-3d',
           willChange: 'transform, opacity',
         }}
-        transition={{ delay: (index % 3) * 0.03 }}
         onMouseEnter={() => !isTouch && setIsHovered(true)}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -209,8 +286,8 @@ interface Scroll3DRevealProps {
 }
 
 /**
- * Architectural 3D scroll reveal for headings and content blocks.
- * Applies className directly to the animated inner element so CSS grid/flex layouts work cleanly.
+ * Continuous bidirectional 3D scroll reveal for headings and editorial blocks.
+ * Never locks after first view and never hides elements at opacity 0.
  */
 export const Scroll3DReveal: React.FC<Scroll3DRevealProps> = ({ children, className = '' }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -218,13 +295,14 @@ export const Scroll3DReveal: React.FC<Scroll3DRevealProps> = ({ children, classN
 
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start 96%', 'start 66%'],
+    offset: ['start end', 'end start'],
   });
 
-  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
-  const rotateX = useTransform(smooth, [0, 1], [11, 0]);
-  const y = useTransform(smooth, [0, 1], [24, 0]);
-  const opacity = useTransform(smooth, [0, 0.72, 1], [0.25, 0.92, 1]);
+  const smooth = useSpring(scrollYProgress, SPRING_CONFIG);
+  const rotateX = useTransform(smooth, [0, 0.28, 0.74, 1], [8, 0, 0, -6]);
+  const y = useTransform(smooth, [0, 0.28, 0.74, 1], [28, 0, 0, -22]);
+  const scale = useTransform(smooth, [0, 0.28, 0.74, 1], [0.95, 1, 1, 0.97]);
+  const opacity = useTransform(smooth, [0, 0.2, 0.8, 1], [0.66, 1, 1, 0.7]);
 
   if (prefersReduced) {
     return <div className={className}>{children}</div>;
@@ -237,8 +315,10 @@ export const Scroll3DReveal: React.FC<Scroll3DRevealProps> = ({ children, classN
         style={{
           rotateX,
           y,
+          scale,
           opacity,
-          transformOrigin: '50% 100%',
+          transformStyle: 'preserve-3d',
+          transformOrigin: '50% 60%',
           willChange: 'transform, opacity',
         }}
       >

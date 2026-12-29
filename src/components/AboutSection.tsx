@@ -64,10 +64,10 @@ export const AboutSection: React.FC = () => {
           {/* Left Column: Floating 3D Philosophy Monolith */}
           <div className="lg:col-span-5">
             <Scroll3DPlane
-              rotateXRange={[10, -5]}
-              rotateYRange={[-5, 4]}
-              yRange={[36, -24]}
-              scaleRange={[0.96, 1.02]}
+              rotateXRange={[8, -6]}
+              rotateYRange={[-4, 3]}
+              yRange={[36, -28]}
+              scaleRange={[0.94, 0.96]}
             >
               <div className="rounded-2xl bg-gradient-to-br from-[#2C1D15] via-[#221610] to-[#1A110C] border border-[#D4AF6A]/35 p-8 sm:p-10 text-start space-y-7 shadow-[0_28px_60px_-20px_rgba(0,0,0,0.65)] relative overflow-hidden">
                 <div
@@ -116,14 +116,15 @@ export const AboutSection: React.FC = () => {
               return (
                 <Scroll3DPlane
                   key={card.index}
-                  rotateXRange={[8 + idx * 2, -4]}
-                  rotateYRange={[idx % 2 === 0 ? 4 : -4, 0]}
-                  yRange={[26 + idx * 8, -14]}
-                  scaleRange={[0.96, 1.01]}
+                  rotateXRange={[8, -6]}
+                  rotateYRange={[idx % 2 === 0 ? 4 : -4, idx % 2 === 0 ? -2 : 2]}
+                  yRange={[28 + idx * 12, -(20 + idx * 8)]}
+                  scaleRange={[0.94, 0.96]}
                 >
                   <Tilt3DCard
                     index={idx}
                     sheenTone="dark"
+                    enableScroll={false}
                     className="rounded-2xl bg-[#291B14] hover:bg-[#312018] border border-[#D4AF6A]/25 hover:border-[#D4AF6A]/55 overflow-hidden transition-colors shadow-[0_18px_42px_-16px_rgba(0,0,0,0.55)]"
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-12 items-stretch">
@@ -178,7 +179,13 @@ export const AboutSection: React.FC = () => {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {gallery.map((item, idx) => (
-                <Scroll3DPlane key={item.id} rotateXRange={[8, -4]} yRange={[24, -16]}>
+                <Scroll3DPlane
+                  key={item.id}
+                  rotateXRange={[8, -6]}
+                  rotateYRange={[((idx % 3) - 1) * 3, (1 - (idx % 3)) * 2]}
+                  yRange={[26 + (idx % 3) * 10, -(20 + (idx % 3) * 6)]}
+                  scaleRange={[0.94, 0.96]}
+                >
                   <button
                     type="button"
                     onClick={() => setActiveLightboxIndex(idx)}

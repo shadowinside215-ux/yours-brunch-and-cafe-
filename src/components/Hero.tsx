@@ -3,6 +3,8 @@ import { useApp } from '../context/AppContext';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'motion/react';
 
+const HERO_VIDEO_SRC = '/assets/aistudio/Nighttime_storefront_of_caf__37b2cd80_67d203c6.mp4';
+
 export const Hero: React.FC = () => {
   const { businessSettings, t } = useApp();
   const sectionRef = useRef<HTMLElement>(null);
@@ -12,10 +14,22 @@ export const Hero: React.FC = () => {
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const smoothScroll = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
-  const textY = useTransform(smoothScroll, [0, 1], [0, 32]);
-  const textRotateX = useTransform(smoothScroll, [0, 1], [0, 8]);
-  const textOpacity = useTransform(smoothScroll, [0, 0.85], [1, 0.4]);
+
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 28,
+    mass: 0.4,
+  });
+
+  // Bidirectional 3D depth parallax: background recedes along Z while foreground glides upward
+  const videoScale = useTransform(smoothScroll, [0, 1], [1, 1.1]);
+  const videoY = useTransform(smoothScroll, [0, 1], [0, 44]);
+  const videoRotateX = useTransform(smoothScroll, [0, 1], [0, -4]);
+
+  const foregroundY = useTransform(smoothScroll, [0, 1], [0, -44]);
+  const foregroundRotateX = useTransform(smoothScroll, [0, 1], [0, 5]);
+  const foregroundScale = useTransform(smoothScroll, [0, 1], [1, 0.96]);
+  const foregroundOpacity = useTransform(smoothScroll, [0, 0.85, 1], [1, 0.72, 0.58]);
 
   const closingTime = businessSettings.closingTime || '11:00 PM';
   const mapsUrl =
@@ -34,101 +48,140 @@ export const Hero: React.FC = () => {
     <section
       ref={sectionRef}
       id="home"
-      className="relative bg-[#1A110C] text-[#FAF4EB] pt-14 pb-14 lg:pt-20 lg:pb-20 border-b border-[#332219] overflow-hidden"
+      className="relative w-full md:aspect-[16/9] bg-[#140C08] text-[#FAF4EB] border-b border-[#332219] overflow-hidden perspective-stage"
     >
-      {/* Warm Espresso & Brushed Brass Studio Glow */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse 70% 56% at 50% 38%, rgba(194, 106, 62, 0.14) 0%, rgba(212, 175, 106, 0.06) 45%, rgba(26, 17, 12, 0) 76%)',
-        }}
-      />
+      {/* Full-Bleed Exact 16:9 Storefront Video Stage */}
+      <div className="relative w-full aspect-[16/9] md:absolute md:inset-0 md:aspect-auto overflow-hidden">
+        <motion.div
+          className="w-full h-full"
+          style={
+            prefersReduced
+              ? undefined
+              : {
+                  scale: videoScale,
+                  y: videoY,
+                  rotateX: videoRotateX,
+                  transformStyle: 'preserve-3d',
+                  transformOrigin: '50% 42%',
+                  willChange: 'transform',
+                }
+          }
+        >
+          <video
+            src={HERO_VIDEO_SRC}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-label="Yours Brunch café nighttime storefront in Salé El Jadida"
+            className="w-full h-full object-cover object-center block"
+          />
+        </motion.div>
 
-      <div className="max-w-5xl mx-auto px-6 lg:px-10 relative z-10 perspective-stage">
+        {/* Bottom & Left Scrims keep the glowing 'Yours brunch' storefront sign completely unobstructed */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#140C08] via-[#140C08]/40 to-[#140C08]/12"
+        />
+        <div
+          aria-hidden="true"
+          className="hidden md:block pointer-events-none absolute inset-0 bg-gradient-to-r from-[#140C08]/82 via-[#140C08]/28 to-transparent"
+        />
+      </div>
+
+      {/* Foreground Brand Title, CTAs & Café Facts anchored along the lower band */}
+      <div className="relative z-10 w-full md:h-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 pt-5 pb-8 md:pt-8 md:pb-8 lg:pb-11 flex flex-col justify-end">
         <motion.div
           style={
             prefersReduced
               ? undefined
               : {
-                  y: textY,
-                  rotateX: textRotateX,
-                  opacity: textOpacity,
+                  y: foregroundY,
+                  rotateX: foregroundRotateX,
+                  scale: foregroundScale,
+                  opacity: foregroundOpacity,
                   transformStyle: 'preserve-3d',
+                  transformOrigin: '50% 80%',
                   willChange: 'transform, opacity',
                 }
           }
-          className="flex flex-col items-center text-center space-y-5"
+          className="w-full"
         >
-          <p className="text-xs font-semibold tracking-wide text-[#D4AF6A]">
-            <span>{t.hero.eyebrow}</span>
-            <span className="mx-2 text-[#C26A3E]" aria-hidden="true">·</span>
-            <span className="text-[#CFC2B2]">{t.hero.city}</span>
-          </p>
+          <div className="max-w-xl text-start space-y-2.5 sm:space-y-3.5">
+            <p className="text-[11px] sm:text-xs font-semibold tracking-wide text-[#E8CF9C]">
+              <span>{t.hero.eyebrow}</span>
+              <span className="mx-2 text-[#C26A3E]" aria-hidden="true">
+                ·
+              </span>
+              <span className="text-[#FAF4EB]/90">{t.hero.city}</span>
+            </p>
 
-          <h1
-            dir="ltr"
-            className="font-serif font-semibold text-[#FAF4EB] tracking-[-0.025em] leading-[1.02] text-balance"
-            style={{ fontSize: 'clamp(3.15rem, 6.2vw, 5.35rem)' }}
-          >
-            Yours <span className="italic font-normal text-[#E8CF9C] brass-text-glow">Brunch</span>
-          </h1>
-
-          <p className="font-serif text-xl sm:text-2xl text-[#E8CF9C]/95 leading-snug max-w-2xl text-balance">
-            {t.hero.tagline}
-          </p>
-
-          <p className="text-[15px] sm:text-base text-[#CFC2B2] leading-relaxed max-w-xl tracking-[0.01em]">
-            {t.hero.subtitle}
-          </p>
-
-          {/* Tactile 3D CTAs */}
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={scrollToMenu}
-              className="btn-3d-primary inline-flex items-center gap-2.5 px-7 py-3.5 text-[#FAF6F0] text-sm font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CF9C]"
+            <h1
+              dir="ltr"
+              className="font-serif font-semibold text-[#FAF4EB] tracking-[-0.025em] leading-[0.98] text-balance drop-shadow-[0_6px_26px_rgba(12,6,3,0.75)]"
+              style={{ fontSize: 'clamp(2.4rem, 5.2vw, 4.85rem)' }}
             >
-              <span>{t.hero.viewMenu}</span>
-              <ArrowDown className="w-4 h-4 shrink-0" />
-            </button>
+              Yours <span className="italic font-normal text-[#E8CF9C] brass-text-glow">Brunch</span>
+            </h1>
 
-            <a
-              href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-3d-brass inline-flex items-center gap-2.5 px-7 py-3.5 text-[#FAF4EB] border border-[#D4AF6A]/45 hover:border-[#E8CF9C] text-sm font-semibold rounded-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CF9C]"
-            >
-              <span>{t.hero.openMaps}</span>
-              <ArrowUpRight className="w-4 h-4 text-[#D4AF6A] shrink-0" />
-            </a>
+            <p className="font-serif text-lg sm:text-xl lg:text-2xl text-[#FAF4EB]/95 leading-snug text-balance drop-shadow-[0_2px_14px_rgba(12,6,3,0.75)]">
+              {t.hero.tagline}
+            </p>
+
+            <p className="hidden lg:block text-sm text-[#E2D6C8] leading-relaxed max-w-lg drop-shadow-[0_2px_10px_rgba(12,6,3,0.7)]">
+              {t.hero.subtitle}
+            </p>
+
+            {/* Tactile 3D CTAs */}
+            <div className="pt-2 sm:pt-3 flex flex-wrap items-center gap-3 sm:gap-3.5">
+              <button
+                type="button"
+                onClick={scrollToMenu}
+                className="btn-3d-primary inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 text-[#FAF6F0] text-xs sm:text-sm font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CF9C]"
+              >
+                <span>{t.hero.viewMenu}</span>
+                <ArrowDown className="w-4 h-4 shrink-0" />
+              </button>
+
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-3d-brass backdrop-blur-md inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 text-[#FAF4EB] border border-[#E8CF9C]/50 hover:border-[#E8CF9C] text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CF9C]"
+              >
+                <span>{t.hero.openMaps}</span>
+                <ArrowUpRight className="w-4 h-4 text-[#E8CF9C] shrink-0" />
+              </a>
+            </div>
+          </div>
+
+          {/* Unboxed Hairline Café Facts Row */}
+          <div className="mt-6 md:mt-7 lg:mt-9 pt-4 border-t border-[#FAF4EB]/20 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs sm:text-sm text-[#E5DACB]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="text-[#FAF4EB] font-medium">{t.hero.hoursShort}</span>
+              <span dir="ltr" className="text-[#E8CF9C] font-semibold tabular-nums">
+                {closingTime}
+              </span>
+            </div>
+
+            <div dir="ltr" className="text-[#E5DACB]">
+              {t.hero.addressShort}
+            </div>
+
+            <div className="flex items-center gap-2 tabular-nums">
+              <span className="text-[#E8CF9C] font-semibold">
+                {(businessSettings.rating || 3.7).toFixed(1)} / 5
+              </span>
+              <span aria-hidden="true" className="text-[#D4AF6A]/65">
+                ·
+              </span>
+              <span>
+                {businessSettings.reviewCount || 122} {t.hero.reviewsWord}
+              </span>
+            </div>
           </div>
         </motion.div>
-
-        {/* Clean Unboxed Hairline Cafe Facts Row */}
-        <div className="mt-12 lg:mt-16 pt-6 border-t border-[#332219] flex flex-wrap items-center justify-center sm:justify-between gap-x-8 gap-y-3 text-xs sm:text-sm text-[#CFC2B2]">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <span className="text-[#FAF4EB] font-medium">{t.hero.hoursShort}</span>
-            <span dir="ltr" className="text-[#E8CF9C] font-semibold tabular-nums">
-              {closingTime}
-            </span>
-          </div>
-
-          <div dir="ltr" className="text-[#CFC2B2]">
-            {t.hero.addressShort}
-          </div>
-
-          <div className="flex items-center gap-2 tabular-nums">
-            <span className="text-[#E8CF9C] font-semibold">
-              {(businessSettings.rating || 3.7).toFixed(1)} / 5
-            </span>
-            <span aria-hidden="true" className="text-[#D4AF6A]/50">·</span>
-            <span>
-              {businessSettings.reviewCount || 122} {t.hero.reviewsWord}
-            </span>
-          </div>
-        </div>
       </div>
     </section>
   );
