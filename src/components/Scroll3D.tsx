@@ -88,7 +88,7 @@ export const Scroll3DPlane: React.FC<Scroll3DPlaneProps> = ({
   }
 
   return (
-    <div ref={containerRef} className={`perspective-stage ${className}`}>
+    <div ref={containerRef} className={`relative perspective-stage ${className}`}>
       <motion.div
         className="h-full"
         style={{
@@ -145,7 +145,7 @@ export const Scroll3DMenuStage: React.FC<Scroll3DMenuStageProps> = ({
   }
 
   return (
-    <div ref={containerRef} className={`perspective-stage ${className}`}>
+    <div ref={containerRef} className={`relative perspective-stage ${className}`}>
       <motion.div
         style={{
           rotateX,
@@ -246,7 +246,7 @@ export const Tilt3DCard: React.FC<Tilt3DCardProps> = ({
   }
 
   return (
-    <div ref={cardRef} className="perspective-stage h-full">
+    <div ref={cardRef} className="relative perspective-stage h-full">
       <motion.div
         style={{
           rotateX: !isTouch && isHovered ? hoverRotateX : enableScroll ? scrollRotateX : 0,
@@ -309,7 +309,7 @@ export const Scroll3DReveal: React.FC<Scroll3DRevealProps> = ({ children, classN
   }
 
   return (
-    <div ref={ref} className="perspective-stage w-full">
+    <div ref={ref} className="relative perspective-stage w-full">
       <motion.div
         className={className}
         style={{

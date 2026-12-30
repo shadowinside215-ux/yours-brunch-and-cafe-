@@ -2,6 +2,7 @@
 
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", "Cormorant Garamond", cursive;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-arabic: "Cairo", "Plus Jakarta Sans", system-ui, sans-serif;
 
@@ -48,9 +49,22 @@
   [dir="rtl"] .font-serif {
     font-family: var(--font-arabic);
   }
+
+  .font-script {
+    font-family: var(--font-script);
+  }
+
+  .font-cover-serif {
+    font-family: var(--font-serif);
+  }
+
+  .font-cover-arabic {
+    font-family: var(--font-arabic);
+  }
 }
 
 .perspective-stage {
+  position: relative;
   perspective: 1400px;
   perspective-origin: 50% 50%;
 }

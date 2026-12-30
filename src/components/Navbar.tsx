@@ -78,7 +78,8 @@ export const Navbar: React.FC = () => {
     requestAnimationFrame(() => {
       const target = document.querySelector(href);
       if (target) {
-        const top = target.getBoundingClientRect().top + window.scrollY - 84;
+        const navOffset = window.innerWidth >= 1024 ? 100 : 84;
+        const top = target.getBoundingClientRect().top + window.scrollY - navOffset;
         window.scrollTo({ top, behavior: 'smooth' });
       }
     });
@@ -95,24 +96,24 @@ export const Navbar: React.FC = () => {
       >
         <div
           dir="ltr"
-          className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 h-[82px] flex items-center justify-between gap-8"
+          className="w-full max-w-[1920px] mx-auto px-5 sm:px-6 lg:px-8 xl:px-10 h-[82px] lg:h-[100px] flex md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between gap-6 lg:gap-8"
         >
-          {/* Zone 1: Top-Left Glowing Brass Logo & Wordmark */}
+          {/* Zone 1: Far-Left Larger Glowing Brass Logo & Wordmark */}
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, '#home')}
-            className="flex items-center gap-3.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CF9C] rounded-full group"
+            className="flex items-center gap-3.5 lg:gap-4.5 whitespace-nowrap shrink-0 md:justify-self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CF9C] rounded-full group"
           >
             <div className="relative shrink-0">
               <div
                 aria-hidden="true"
-                className="absolute -inset-1.5 rounded-full pointer-events-none opacity-85 group-hover:opacity-100 transition-opacity"
+                className="absolute -inset-2 rounded-full pointer-events-none opacity-85 group-hover:opacity-100 transition-opacity"
                 style={{
                   background:
-                    'radial-gradient(circle, rgba(232, 207, 156, 0.42) 0%, rgba(212, 175, 106, 0.14) 55%, rgba(26, 17, 12, 0) 76%)',
+                    'radial-gradient(circle, rgba(232, 207, 156, 0.46) 0%, rgba(212, 175, 106, 0.16) 55%, rgba(26, 17, 12, 0) 76%)',
                 }}
               />
-              <div className="relative h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-[#FAF6F0] border-2 border-[#E8CF9C] flex items-center justify-center p-1.5 brass-glow transition-transform duration-200 group-hover:scale-[1.03]">
+              <div className="relative h-14 w-14 sm:h-16 sm:w-16 lg:h-[76px] lg:w-[76px] xl:h-20 xl:w-20 rounded-full bg-[#FAF6F0] border-2 border-[#E8CF9C] flex items-center justify-center p-1.5 lg:p-2 brass-glow transition-transform duration-200 group-hover:scale-[1.03]">
                 <img
                   src={businessSettings.logoUrl || '/yours-logo.png'}
                   alt="Yours Brunch"
@@ -123,15 +124,15 @@ export const Navbar: React.FC = () => {
                 />
               </div>
             </div>
-            <span className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#FAF4EB] brass-text-glow whitespace-nowrap shrink-0">
+            <span className="font-serif text-xl sm:text-2xl lg:text-3xl xl:text-[34px] font-semibold tracking-tight text-[#FAF4EB] brass-text-glow whitespace-nowrap shrink-0">
               Yours Brunch
             </span>
           </a>
 
-          {/* Zone 2: Clean Single-Line Navigation */}
+          {/* Zone 2: Larger Centered Single-Line Navigation on PC */}
           <nav
             dir={language === 'ar' ? 'rtl' : 'ltr'}
-            className="hidden md:flex items-center gap-8"
+            className="hidden md:flex md:justify-self-center items-center gap-7 lg:gap-11 xl:gap-14"
             aria-label="Main navigation"
           >
             {navLinks.map((link) => (
@@ -139,7 +140,7 @@ export const Navbar: React.FC = () => {
                 key={link.id}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className={`text-sm font-medium tracking-[0.01em] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                className={`text-base lg:text-lg xl:text-[19px] font-medium tracking-[0.015em] transition-colors whitespace-nowrap shrink-0 py-1.5 border-b-2 ${
                   activeSection === link.id
                     ? 'text-[#E8CF9C] border-[#C26A3E]'
                     : 'text-[#CFC2B2] border-transparent hover:text-[#FAF4EB] hover:border-[#D4AF6A]/45'
@@ -150,12 +151,12 @@ export const Navbar: React.FC = () => {
             ))}
           </nav>
 
-          {/* Zone 3: Tactile 3-Dots Full-Screen Menu Trigger */}
-          <div className="flex items-center shrink-0">
+          {/* Zone 3: Far-Right Larger Tactile 3-Dots Full-Screen Menu Trigger */}
+          <div className="flex items-center shrink-0 md:justify-self-end">
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className={`h-11 w-11 rounded-lg border flex items-center justify-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CF9C] ${
+              className={`h-11 w-11 lg:h-[52px] lg:w-[52px] xl:h-14 xl:w-14 rounded-xl border flex items-center justify-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CF9C] ${
                 menuOpen
                   ? 'bg-[#C26A3E] text-[#FAF6F0] border-[#E8CF9C]'
                   : 'bg-[#251812] text-[#E8CF9C] border-[#D4AF6A]/40 hover:border-[#E8CF9C] hover:bg-[#312018]'
@@ -164,7 +165,7 @@ export const Navbar: React.FC = () => {
               aria-haspopup="dialog"
               aria-expanded={menuOpen}
             >
-              <MoreVertical className="w-5 h-5" />
+              <MoreVertical className="w-5 h-5 lg:w-6 lg:h-6 xl:w-7 xl:h-7" />
             </button>
           </div>
         </div>
@@ -196,14 +197,14 @@ export const Navbar: React.FC = () => {
             {/* Top Bar inside Full-Screen Overlay */}
             <div
               dir="ltr"
-              className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-6 lg:px-10 h-[82px] shrink-0 flex items-center justify-between gap-6 border-b border-[#332219]"
+              className="relative z-10 w-full max-w-[1920px] mx-auto px-5 sm:px-6 lg:px-8 xl:px-10 h-[82px] lg:h-[100px] shrink-0 flex items-center justify-between gap-6 border-b border-[#332219]"
             >
               <a
                 href="#home"
                 onClick={(e) => handleNavClick(e, '#home')}
-                className="flex items-center gap-3.5 whitespace-nowrap shrink-0 rounded-full group"
+                className="flex items-center gap-3.5 lg:gap-4.5 whitespace-nowrap shrink-0 rounded-full group"
               >
-                <div className="relative h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-[#FAF6F0] border-2 border-[#E8CF9C] flex items-center justify-center p-1.5 brass-glow">
+                <div className="relative h-14 w-14 sm:h-16 sm:w-16 lg:h-[76px] lg:w-[76px] xl:h-20 xl:w-20 rounded-full bg-[#FAF6F0] border-2 border-[#E8CF9C] flex items-center justify-center p-1.5 lg:p-2 brass-glow">
                   <img
                     src={businessSettings.logoUrl || '/yours-logo.png'}
                     alt="Yours Brunch"
@@ -213,7 +214,7 @@ export const Navbar: React.FC = () => {
                     }}
                   />
                 </div>
-                <span className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#FAF4EB] brass-text-glow">
+                <span className="font-serif text-xl sm:text-2xl lg:text-3xl xl:text-[34px] font-semibold tracking-tight text-[#FAF4EB] brass-text-glow">
                   Yours Brunch
                 </span>
               </a>
@@ -222,9 +223,9 @@ export const Navbar: React.FC = () => {
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close menu"
-                className="h-11 w-11 rounded-lg bg-[#251812] hover:bg-[#C26A3E] text-[#E8CF9C] hover:text-[#FAF6F0] border border-[#D4AF6A]/45 hover:border-[#E8CF9C] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CF9C]"
+                className="h-11 w-11 lg:h-[52px] lg:w-[52px] xl:h-14 xl:w-14 rounded-xl bg-[#251812] hover:bg-[#C26A3E] text-[#E8CF9C] hover:text-[#FAF6F0] border border-[#D4AF6A]/45 hover:border-[#E8CF9C] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CF9C]"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5 lg:w-6 lg:h-6 xl:w-7 xl:h-7" />
               </button>
             </div>
 

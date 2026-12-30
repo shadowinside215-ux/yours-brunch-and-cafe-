@@ -152,88 +152,208 @@ function buildAutoPaginatedMenuPages(
    RENDERERS FOR HARDCOVER, WELCOME, MENU PAGE, COLOPHON & BACK COVER
    ============================================================================ */
 
-const LeatherCoverSurface: React.FC<{
+const SPIRAL_RINGS = Array.from({ length: 18 }, (_, i) => i);
+
+const StationeryCoverSurface: React.FC<{
   children: React.ReactNode;
   side: 'front' | 'back' | 'mobile';
 }> = ({ children, side }) => {
   const radiusClass =
     side === 'front'
-      ? 'rounded-r-2xl rounded-l-[4px]'
+      ? 'rounded-r-xl rounded-l-[3px]'
       : side === 'back'
-      ? 'rounded-l-2xl rounded-r-[4px]'
-      : 'rounded-2xl';
+      ? 'rounded-l-xl rounded-r-[3px]'
+      : 'rounded-xl';
+
+  const spiralOnRight = side === 'back';
 
   return (
     <div
-      className={`relative h-full w-full overflow-hidden bg-gradient-to-br from-[#2B1B13] via-[#1C110C] to-[#130B07] text-[#FAF4EB] border border-[#D4AF6A]/45 ${radiusClass}`}
+      dir="ltr"
+      className={`relative h-full w-full overflow-hidden bg-gradient-to-br from-[#F7F4EF] via-[#F2EDE6] to-[#EAE3DA] text-[#1F1D1B] border border-[#D9D0C4] ${radiusClass}`}
       style={{
         boxShadow:
           side === 'front'
-            ? 'inset 16px 0 28px -12px rgba(0, 0, 0, 0.72), inset -2px 0 8px rgba(212, 175, 106, 0.16), 0 26px 55px -16px rgba(18, 10, 6, 0.65)'
+            ? 'inset 16px 0 24px -16px rgba(31, 20, 14, 0.28), inset -1px 0 0 rgba(255, 255, 255, 0.75), 0 24px 50px -16px rgba(24, 15, 10, 0.45)'
             : side === 'back'
-            ? 'inset -16px 0 28px -12px rgba(0, 0, 0, 0.72), inset 2px 0 8px rgba(212, 175, 106, 0.16), 0 26px 55px -16px rgba(18, 10, 6, 0.65)'
-            : 'inset 12px 0 24px -10px rgba(0, 0, 0, 0.7), 0 22px 48px -14px rgba(18, 10, 6, 0.62)',
+            ? 'inset -16px 0 24px -16px rgba(31, 20, 14, 0.28), inset 1px 0 0 rgba(255, 255, 255, 0.75), 0 24px 50px -16px rgba(24, 15, 10, 0.45)'
+            : 'inset 12px 0 20px -14px rgba(31, 20, 14, 0.22), 0 20px 44px -14px rgba(24, 15, 10, 0.38)',
       }}
     >
-      {/* Fine dark leather / woven linen grain overlay */}
+      {/* Subtle natural matte ivory cardstock grain */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-30"
+        className="pointer-events-none absolute inset-0 opacity-45"
         style={{
           backgroundImage:
-            'radial-gradient(rgba(232, 207, 156, 0.16) 0.75px, transparent 0.75px), radial-gradient(circle at 28% 20%, rgba(212, 175, 106, 0.18), transparent 55%), radial-gradient(circle at 75% 82%, rgba(194, 106, 62, 0.14), transparent 50%)',
-          backgroundSize: '12px 12px, 100% 100%, 100% 100%',
+            'radial-gradient(rgba(115, 102, 88, 0.08) 0.7px, transparent 0.7px), radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.55), transparent 55%), radial-gradient(circle at 78% 84%, rgba(196, 184, 168, 0.22), transparent 55%)',
+          backgroundSize: '14px 14px, 100% 100%, 100% 100%',
         }}
       />
 
-      {/* Embossed Leather Spine Crease Groove */}
+      {/* Delicate Pale Botanical Leaf Branch Watermark — Top-Right */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 200 220"
+        className="pointer-events-none absolute top-2 right-2 w-44 sm:w-52 h-auto text-[#8D847A] opacity-[0.11]"
+        fill="currentColor"
+      >
+        <path d="M188 12 C156 54 128 96 102 152" stroke="currentColor" strokeWidth="1.6" fill="none" />
+        <path d="M168 38 C142 32 126 42 120 56 C138 58 156 52 168 38 Z" />
+        <path d="M150 64 C122 58 106 69 98 84 C118 85 138 78 150 64 Z" />
+        <path d="M133 93 C106 89 91 101 84 117 C104 117 122 108 133 93 Z" />
+        <path d="M117 124 C92 122 80 134 75 150 C94 148 109 138 117 124 Z" />
+        <path d="M158 58 C176 68 186 84 185 102 C170 92 160 76 158 58 Z" />
+        <path d="M139 88 C158 98 168 115 167 134 C151 123 141 106 139 88 Z" />
+        <path d="M120 120 C138 132 147 149 144 167 C130 155 121 138 120 120 Z" />
+        <path d="M184 16 C168 14 156 22 152 34 C166 34 178 28 184 16 Z" />
+      </svg>
+
+      {/* Delicate Pale Botanical Leaf Branch Watermark — Bottom-Left */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 200 220"
+        className="pointer-events-none absolute bottom-2 left-2 w-44 sm:w-52 h-auto text-[#8D847A] opacity-[0.11] rotate-180"
+        fill="currentColor"
+      >
+        <path d="M188 12 C156 54 128 96 102 152" stroke="currentColor" strokeWidth="1.6" fill="none" />
+        <path d="M168 38 C142 32 126 42 120 56 C138 58 156 52 168 38 Z" />
+        <path d="M150 64 C122 58 106 69 98 84 C118 85 138 78 150 64 Z" />
+        <path d="M133 93 C106 89 91 101 84 117 C104 117 122 108 133 93 Z" />
+        <path d="M117 124 C92 122 80 134 75 150 C94 148 109 138 117 124 Z" />
+        <path d="M158 58 C176 68 186 84 185 102 C170 92 160 76 158 58 Z" />
+        <path d="M139 88 C158 98 168 115 167 134 C151 123 141 106 139 88 Z" />
+        <path d="M120 120 C138 132 147 149 144 167 C130 155 121 138 120 120 Z" />
+        <path d="M184 16 C168 14 156 22 152 34 C166 34 178 28 184 16 Z" />
+      </svg>
+
+      {/* Realistic Subtle Silver Wire-Spiral Binding Edge */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-y-0 w-7 ${
-          side === 'back' ? 'right-0' : 'left-0'
+        className={`pointer-events-none absolute inset-y-4 w-3.5 z-20 flex flex-col justify-between py-1 ${
+          spiralOnRight ? 'right-0.5 items-end' : 'left-0.5 items-start'
         }`}
-        style={{
-          background:
-            side === 'back'
-              ? 'linear-gradient(270deg, rgba(0,0,0,0.52) 0%, rgba(212,175,106,0.12) 48%, rgba(0,0,0,0.34) 64%, transparent 100%)'
-              : 'linear-gradient(90deg, rgba(0,0,0,0.52) 0%, rgba(212,175,106,0.12) 48%, rgba(0,0,0,0.34) 64%, transparent 100%)',
-        }}
-      />
+      >
+        {SPIRAL_RINGS.map((ring) => (
+          <div
+            key={ring}
+            className={`relative flex items-center ${spiralOnRight ? 'flex-row-reverse' : 'flex-row'}`}
+          >
+            <span className="h-[3.5px] w-2.5 rounded-full bg-gradient-to-b from-[#ECE9E4] via-[#B4AEA7] to-[#6E6963] shadow-[0_1px_1.5px_rgba(0,0,0,0.35)]" />
+            <span className="h-[4px] w-[4px] -mx-[2px] rounded-full bg-[#3A3531]/80" />
+          </div>
+        ))}
+      </div>
 
-      {/* Double Embossed Gold Frame */}
+      {/* Signature Concave-Corner Frame with 4 Corner Dots (Exact Match to Physical Menu) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-4 sm:inset-5 rounded-lg border border-[#D4AF6A]/45"
-      />
+        className={`pointer-events-none absolute inset-y-3.5 sm:inset-y-4 ${
+          spiralOnRight
+            ? 'left-3.5 sm:left-4 right-5 sm:right-6'
+            : 'left-5 sm:left-6 right-3.5 sm:right-4'
+        }`}
+      >
+        {/* Crisp Straight Border Segments */}
+        <span className="absolute top-0 left-[22px] right-[22px] h-[1.5px] bg-[#1F1D1B]" />
+        <span className="absolute bottom-0 left-[22px] right-[22px] h-[1.5px] bg-[#1F1D1B]" />
+        <span className="absolute left-0 top-[22px] bottom-[22px] w-[1.5px] bg-[#1F1D1B]" />
+        <span className="absolute right-0 top-[22px] bottom-[22px] w-[1.5px] bg-[#1F1D1B]" />
+
+        {/* Top-Left Concave Arc & Dot */}
+        <svg viewBox="0 0 24 24" className="absolute top-0 left-0 w-[23px] h-[23px] overflow-visible">
+          <path d="M 0 22.5 A 22.5 22.5 0 0 0 22.5 0" fill="none" stroke="#1F1D1B" strokeWidth="1.5" />
+          <circle cx="6.2" cy="6.2" r="3.4" fill="#1F1D1B" />
+        </svg>
+
+        {/* Top-Right Concave Arc & Dot */}
+        <svg viewBox="0 0 24 24" className="absolute top-0 right-0 w-[23px] h-[23px] overflow-visible">
+          <path d="M 1.5 0 A 22.5 22.5 0 0 0 24 22.5" fill="none" stroke="#1F1D1B" strokeWidth="1.5" />
+          <circle cx="17.8" cy="6.2" r="3.4" fill="#1F1D1B" />
+        </svg>
+
+        {/* Bottom-Left Concave Arc & Dot */}
+        <svg viewBox="0 0 24 24" className="absolute bottom-0 left-0 w-[23px] h-[23px] overflow-visible">
+          <path d="M 0 1.5 A 22.5 22.5 0 0 1 22.5 24" fill="none" stroke="#1F1D1B" strokeWidth="1.5" />
+          <circle cx="6.2" cy="17.8" r="3.4" fill="#1F1D1B" />
+        </svg>
+
+        {/* Bottom-Right Concave Arc & Dot */}
+        <svg viewBox="0 0 24 24" className="absolute bottom-0 right-0 w-[23px] h-[23px] overflow-visible">
+          <path d="M 1.5 24 A 22.5 22.5 0 0 1 24 1.5" fill="none" stroke="#1F1D1B" strokeWidth="1.5" />
+          <circle cx="17.8" cy="17.8" r="3.4" fill="#1F1D1B" />
+        </svg>
+      </div>
+
+      {/* Inner Content Area */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-[22px] sm:inset-[27px] rounded-md border border-[#D4AF6A]/22"
-      />
-
-      {/* Brass Corner Filigree Brackets */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-3.5 left-3.5 sm:top-4 sm:left-4 w-5 h-5 border-t-2 border-l-2 border-[#E8CF9C]/75 rounded-tl-sm"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-3.5 right-3.5 sm:top-4 sm:right-4 w-5 h-5 border-t-2 border-r-2 border-[#E8CF9C]/75 rounded-tr-sm"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-3.5 left-3.5 sm:bottom-4 sm:left-4 w-5 h-5 border-b-2 border-l-2 border-[#E8CF9C]/75 rounded-bl-sm"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-3.5 right-3.5 sm:bottom-4 sm:right-4 w-5 h-5 border-b-2 border-r-2 border-[#E8CF9C]/75 rounded-br-sm"
-      />
-
-      <div className="relative z-10 h-full w-full flex flex-col items-center justify-between px-8 py-10 sm:px-11 sm:py-12 text-center">
+        className={`relative z-10 h-full w-full flex flex-col items-center justify-between py-7 sm:py-9 text-center ${
+          spiralOnRight
+            ? 'pl-7 pr-9 sm:pl-9 sm:pr-11'
+            : 'pl-9 pr-7 sm:pl-11 sm:pr-9'
+        }`}
+      >
         {children}
       </div>
     </div>
   );
 };
+
+const WelcomeLetterContent: React.FC<{
+  logoSrc: string;
+  brandName: string;
+  footerAction?: React.ReactNode;
+}> = ({ logoSrc, brandName, footerAction }) => (
+  <>
+    {/* Official Oval Emblem at Top Center */}
+    <div className="shrink-0 pt-1">
+      <img
+        src={logoSrc}
+        alt={brandName}
+        className="h-14 sm:h-16 w-auto object-contain mx-auto mix-blend-multiply"
+        draggable={false}
+      />
+    </div>
+
+    {/* Exact Bilingual English & Moroccan Darija Story Text */}
+    <div className="flex-1 flex flex-col justify-center gap-3 sm:gap-3.5 max-w-[360px] mx-auto px-1 my-auto">
+      {/* English Welcome Copy */}
+      <div
+        dir="ltr"
+        className="font-cover-serif text-[13.5px] sm:text-[15px] leading-[1.42] text-[#262320] space-y-2.5 sm:space-y-3"
+      >
+        <p>
+          YOURS menu is a delight, featuring fruity pancakes and savory avocado toast, And A proud
+          Moroccan dishes crafted with care.
+        </p>
+        <p>
+          But what truly sets Yours apart is the sense of belonging. Here, everyone is family, and
+          every meal becomes a cherished memory.
+        </p>
+        <p>Welcome to YOURS, where every moment is truly YOURS.</p>
+      </div>
+
+      {/* Moroccan Darija / Arabic Welcome Copy */}
+      <div
+        dir="rtl"
+        className="font-cover-arabic text-[12px] sm:text-[13.2px] leading-[1.68] text-[#262320] space-y-2 sm:space-y-2.5 pt-1"
+      >
+        <p>
+          فYOURS ، كاتعيشو معنا تجربة مميزة فين كاتستمتعوا بفطائر الفواكه لذيذة و توست الأفوكادو، و
+          حتى الأطباق المغربية التقليدية لي كانحضروها ليكم بعناية و اهتمام.
+        </p>
+        <p>
+          لي كايخلي YOURS مميزة هو روح العائلة، هنا كل زبون هو فرد منا. كل طبق كانوجدوه بدفء، باش كل
+          لحظة تخلي عندكم ذكريات ماكاتنساش.
+        </p>
+        <p>مرحبا بكم فYOURS &quot;ديالكم&quot; ، هنا فين كانحتافلوا بيكم و كانقدموا ليكم أشهى الأطباق .</p>
+      </div>
+    </div>
+
+    {/* Optional Subtle Bottom Action (e.g. Reopen Menu on Back Cover) */}
+    <div className="shrink-0 min-h-[12px] flex items-center justify-center">{footerAction}</div>
+  </>
+);
 
 const PageFaceView: React.FC<{
   face: BookFace;
@@ -251,60 +371,37 @@ const PageFaceView: React.FC<{
   business,
   t,
   onSelectDish,
-  onJumpToCategory,
   onOpenFromFrontCover,
   onReopenFromBackCover,
   highlightedCategoryId,
 }) => {
-  /* ---- FRONT HARDCOVER ---- */
+  /* ---- FRONT COVER (Exact Match to Real Ivory Botanical 'MENU / Our brunch is yours' Cover) ---- */
   if (face.kind === 'front-cover') {
     const logoSrc = business.logoUrl || '/yours-logo.png';
     return (
-      <LeatherCoverSurface side={side === 'single' ? 'mobile' : 'front'}>
-        <div className="flex items-center gap-2.5 text-[10px] sm:text-[11px] font-semibold tracking-[0.26em] uppercase text-[#E8CF9C]/85">
-          <span className="h-[1px] w-7 bg-[#D4AF6A]/60" />
-          <span>Sala El Jadida</span>
-          <span className="h-[1px] w-7 bg-[#D4AF6A]/60" />
-        </div>
+      <StationeryCoverSurface side={side === 'single' ? 'mobile' : 'front'}>
+        <div className="h-3" aria-hidden="true" />
 
-        <div className="flex flex-col items-center">
-          {/* Official Emblem Medallion */}
-          <div className="relative mb-6 sm:mb-7">
-            <div
-              aria-hidden="true"
-              className="absolute -inset-3 rounded-full bg-[#D4AF6A]/18 blur-xl pointer-events-none"
-            />
-            <div className="relative h-24 w-24 sm:h-28 sm:w-28 rounded-full bg-[#FAF6F0] border-2 border-[#E8CF9C] p-2.5 flex items-center justify-center shadow-[0_14px_34px_-8px_rgba(0,0,0,0.75),0_0_24px_rgba(232,207,156,0.3)]">
-              <img
-                src={logoSrc}
-                alt={business.name}
-                className="h-full w-full object-contain"
-                draggable={false}
-              />
-            </div>
-          </div>
+        {/* Centered Official Emblem + MENU + Calligraphy Script */}
+        <div className="flex flex-col items-center justify-center my-auto">
+          <img
+            src={logoSrc}
+            alt={business.name}
+            className="h-36 sm:h-44 w-auto object-contain mix-blend-multiply"
+            draggable={false}
+          />
 
-          <p className="text-[11px] font-semibold tracking-[0.24em] uppercase text-[#D4AF6A]">
-            {t.hero.eyebrow}
-          </p>
-
-          <h3 className="mt-2.5 font-serif text-4xl sm:text-[46px] font-semibold tracking-[-0.015em] leading-[1.06] text-[#FAF4EB] brass-text-glow">
-            Yours Brunch Menu
+          <h3 className="mt-4 sm:mt-5 font-cover-serif font-normal text-[54px] sm:text-[68px] leading-[0.92] tracking-[0.06em] text-[#22201E]">
+            MENU
           </h3>
 
-          <div className="mt-4 flex items-center justify-center gap-2.5" aria-hidden="true">
-            <span className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#D4AF6A]" />
-            <span className="h-2 w-2 rotate-45 border border-[#E8CF9C] bg-[#C26A3E]" />
-            <span className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#D4AF6A]" />
-          </div>
-
-          <p className="mt-4 max-w-xs text-xs sm:text-[13px] text-[#DFD0BC]/80 leading-relaxed">
-            {t.menu.coverSubtitle}
+          <p className="mt-1.5 sm:mt-2 font-script text-[28px] sm:text-[36px] leading-tight text-[#2B2724]">
+            Our brunch is yours
           </p>
         </div>
 
-        {/* Interactive Open Prompt */}
-        <div className="flex flex-col items-center gap-2.5">
+        {/* Subtle Interactive Open Cue at Bottom */}
+        <div className="flex flex-col items-center gap-1.5 pb-0.5">
           <button
             type="button"
             data-menu-interactive="true"
@@ -312,76 +409,58 @@ const PageFaceView: React.FC<{
               e.stopPropagation();
               onOpenFromFrontCover();
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D4AF6A]/14 hover:bg-[#C26A3E] border border-[#E8CF9C]/55 text-[#FAF4EB] text-xs font-semibold tracking-wide transition-all cursor-pointer shadow-[0_10px_24px_-8px_rgba(0,0,0,0.6)]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1F1D1B] hover:bg-[#C26A3E] text-[#FAF6F0] text-[11px] sm:text-xs font-semibold tracking-wide transition-colors cursor-pointer shadow-sm"
           >
-            <BookOpen className="w-4 h-4 text-[#E8CF9C]" />
+            <BookOpen className="w-3.5 h-3.5 text-[#E8CF9C]" />
             <span>{t.menu.openMenu}</span>
           </button>
-          <span className="inline-flex items-center gap-1.5 text-[11px] text-[#D4AF6A]/85">
-            <Hand className="w-3.5 h-3.5" />
+          <span className="inline-flex items-center gap-1.5 text-[10.5px] text-[#6B6259]">
+            <Hand className="w-3 h-3" />
             <span>{t.menu.openCoverHint}</span>
           </span>
         </div>
-      </LeatherCoverSurface>
+      </StationeryCoverSurface>
     );
   }
 
-  /* ---- BACK HARDCOVER ---- */
+  /* ---- INSIDE FRONT COVER (Exact Bilingual English + Moroccan Darija Welcome Page) ---- */
+  if (face.kind === 'welcome') {
+    const logoSrc = business.logoUrl || '/yours-logo.png';
+    return (
+      <StationeryCoverSurface side={side === 'single' ? 'mobile' : 'back'}>
+        <WelcomeLetterContent logoSrc={logoSrc} brandName={business.name} />
+      </StationeryCoverSurface>
+    );
+  }
+
+  /* ---- BACK COVER (Exact Bilingual Welcome Cover + Subtle Reopen Button) ---- */
   if (face.kind === 'back-cover') {
     const logoSrc = business.logoUrl || '/yours-logo.png';
     return (
-      <LeatherCoverSurface side={side === 'single' ? 'mobile' : 'back'}>
-        <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.26em] uppercase text-[#D4AF6A]/80">
-          <span className="h-[1px] w-6 bg-[#D4AF6A]/50" />
-          <span>Yours Brunch</span>
-          <span className="h-[1px] w-6 bg-[#D4AF6A]/50" />
-        </div>
-
-        <div className="flex flex-col items-center">
-          <div className="h-20 w-20 rounded-full bg-[#FAF6F0] border border-[#E8CF9C]/80 p-2 flex items-center justify-center shadow-[0_12px_28px_-8px_rgba(0,0,0,0.7)] mb-5">
-            <img
-              src={logoSrc}
-              alt={business.name}
-              className="h-full w-full object-contain"
-              draggable={false}
-            />
-          </div>
-          <h3 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF4EB]">
-            {t.menu.backCoverTitle}
-          </h3>
-          <div className="mt-3.5 flex items-center justify-center gap-2" aria-hidden="true">
-            <span className="h-[1px] w-10 bg-[#D4AF6A]/60" />
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#D4AF6A]" />
-            <span className="h-[1px] w-10 bg-[#D4AF6A]/60" />
-          </div>
-          <p className="mt-4 max-w-xs text-xs sm:text-[13px] text-[#DFD0BC]/80 leading-relaxed">
-            {t.menu.backCoverSubtitle}
-          </p>
-          <p dir="ltr" className="mt-2 text-xs font-medium text-[#E8CF9C] tabular-nums">
-            {business.telephone}
-          </p>
-        </div>
-
-        <div className="flex flex-col items-center gap-2">
-          <button
-            type="button"
-            data-menu-interactive="true"
-            onClick={(e) => {
-              e.stopPropagation();
-              onReopenFromBackCover();
-            }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D4AF6A]/14 hover:bg-[#C26A3E] border border-[#E8CF9C]/55 text-[#FAF4EB] text-xs font-semibold tracking-wide transition-all cursor-pointer"
-          >
-            <BookOpen className="w-4 h-4 text-[#E8CF9C]" />
-            <span>{t.menu.openMenu}</span>
-          </button>
-          <span className="text-[11px] text-[#D4AF6A]/80">{t.menu.reopenCoverHint}</span>
-        </div>
-      </LeatherCoverSurface>
+      <StationeryCoverSurface side={side === 'single' ? 'mobile' : 'back'}>
+        <WelcomeLetterContent
+          logoSrc={logoSrc}
+          brandName={business.name}
+          footerAction={
+            <button
+              type="button"
+              data-menu-interactive="true"
+              onClick={(e) => {
+                e.stopPropagation();
+                onReopenFromBackCover();
+              }}
+              className="mt-1 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#1F1D1B] hover:bg-[#C26A3E] text-[#FAF6F0] text-[11px] font-semibold tracking-wide transition-colors cursor-pointer"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-[#E8CF9C]" />
+              <span>{t.menu.openMenu}</span>
+            </button>
+          }
+        />
+      </StationeryCoverSurface>
     );
   }
 
-  /* ---- CREAM PAPER SURFACE (Welcome, Menu Page, or Colophon) ---- */
+  /* ---- CREAM PAPER SURFACE (Menu Page or Colophon) ---- */
   const spineShadow =
     side === 'left'
       ? 'inset -26px 0 34px -20px rgba(34, 19, 10, 0.28), inset 1px 0 0 rgba(255,255,255,0.6)'
@@ -420,63 +499,6 @@ const PageFaceView: React.FC<{
         aria-hidden="true"
         className="pointer-events-none absolute inset-[16px] sm:inset-[18px] rounded-[2px] border border-[#D4AF6A]/20"
       />
-
-      {/* INSIDE FRONT COVER: WELCOME & TABLE OF CONTENTS */}
-      {face.kind === 'welcome' && (
-        <>
-          <div className="relative z-10 flex-1 flex flex-col justify-between py-1">
-            <div className="text-center pb-3.5 border-b border-[#E3D4BC]">
-              <p className="text-[10px] font-semibold tracking-[0.24em] text-[#C26A3E] uppercase">
-                Yours Brunch
-              </p>
-              <h3 className="mt-1 font-serif text-2xl sm:text-[28px] font-semibold text-[#1F140E] leading-tight">
-                {t.menu.welcomeTitle}
-              </h3>
-              <p className="mt-2 text-xs text-[#655245] leading-relaxed max-w-sm mx-auto">
-                {t.menu.welcomeNote}
-              </p>
-            </div>
-
-            <div className="my-auto py-3">
-              <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8C7765] mb-2.5 text-center">
-                {t.menu.contentsTitle}
-              </p>
-              <div className="grid grid-cols-1 gap-1.5">
-                {face.chapters.map((chap) => (
-                  <button
-                    key={chap.categoryId}
-                    type="button"
-                    data-menu-interactive="true"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onJumpToCategory(chap.categoryId);
-                    }}
-                    className="w-full flex items-baseline gap-2 px-2.5 py-1 rounded-md hover:bg-[#F1E6D4] transition-colors cursor-pointer group text-start"
-                  >
-                    <span className="font-serif text-[16px] sm:text-[17px] font-semibold text-[#1F140E] group-hover:text-[#A8532B] transition-colors">
-                      {chap.name}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="flex-1 border-b border-dotted border-[#CBBBA3] mb-1"
-                    />
-                    <span className="text-[11px] font-semibold text-[#8C7765] group-hover:text-[#C26A3E] tabular-nums shrink-0">
-                      p. {String(chap.firstPageNumber).padStart(2, '0')}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="relative z-10 pt-2.5 border-t border-[#E6D9C4] flex items-center justify-between text-[11px] font-medium text-[#8C7765]">
-            <span>Sala El Jadida · Morocco</span>
-            <span dir="ltr" className="tabular-nums">
-              {business.closingTime}
-            </span>
-          </div>
-        </>
-      )}
 
       {/* END COLOPHON PAGE (paired opposite last menu page if odd) */}
       {face.kind === 'colophon' && (
@@ -1384,23 +1406,17 @@ export const FlipMenuBook: React.FC<FlipMenuBookProps> = ({
                   : 'transform 640ms cubic-bezier(0.22, 1, 0.36, 1)',
               }}
             >
-              {/* OPEN HARDCOVER LEATHER BACKING BOARD (visible around pages when open) */}
+              {/* OPEN IVORY CARDSTOCK BACKING BOARD (visible around pages when open) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-x-3 -inset-y-2.5 rounded-2xl bg-gradient-to-br from-[#2B1B13] via-[#1B100B] to-[#24160F] border border-[#D4AF6A]/45 transition-opacity duration-500"
+                className="pointer-events-none absolute -inset-x-2.5 -inset-y-2 rounded-2xl bg-gradient-to-br from-[#EFEAE2] via-[#E5DDD2] to-[#DCD3C7] border border-[#CEC3B4] transition-opacity duration-500"
                 style={{
                   opacity: isBookClosedDesktop && !dragState ? 0 : 1,
                   boxShadow:
-                    '0 32px 64px -22px rgba(24, 14, 9, 0.62), 0 12px 24px -10px rgba(24, 14, 9, 0.35)',
+                    '0 32px 64px -22px rgba(24, 14, 9, 0.42), 0 12px 24px -10px rgba(24, 14, 9, 0.24)',
                   transform: 'translateZ(-4px)',
                 }}
-              >
-                {/* Leather cover brass corner hardware */}
-                <span className="absolute top-1.5 left-1.5 w-3.5 h-3.5 border-t-2 border-l-2 border-[#D4AF6A]/65 rounded-tl-sm" />
-                <span className="absolute top-1.5 right-1.5 w-3.5 h-3.5 border-t-2 border-r-2 border-[#D4AF6A]/65 rounded-tr-sm" />
-                <span className="absolute bottom-1.5 left-1.5 w-3.5 h-3.5 border-b-2 border-l-2 border-[#D4AF6A]/65 rounded-bl-sm" />
-                <span className="absolute bottom-1.5 right-1.5 w-3.5 h-3.5 border-b-2 border-r-2 border-[#D4AF6A]/65 rounded-br-sm" />
-              </div>
+              />
 
               {/* PHYSICAL LAYERED PAPER STACK — LEFT SIDE (grows as you turn forward) */}
               {leftStackPx > 0 && (
@@ -1442,7 +1458,7 @@ export const FlipMenuBook: React.FC<FlipMenuBookProps> = ({
               {safeCurrentLeaf === 0 && !dragState && (
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-[3px] -bottom-[3px] left-[50%] right-[-14px] rounded-r-2xl bg-[#1A100B] border-r border-b border-[#D4AF6A]/40"
+                  className="pointer-events-none absolute top-[3px] -bottom-[3px] left-[50%] right-[-14px] rounded-r-xl bg-[#DFD6CA] border-r border-b border-[#C5B9A9]"
                   style={{ transform: 'translateZ(-6px)' }}
                 />
               )}
@@ -1728,10 +1744,10 @@ export const FlipMenuBook: React.FC<FlipMenuBookProps> = ({
             className="pointer-events-none absolute -bottom-4 left-1/2 -translate-x-1/2 w-[88%] h-10 rounded-full bg-[#1C110A]/28 blur-xl"
           />
 
-          {/* Hardcover Backing Shadow Frame */}
+          {/* Ivory Cardstock Backing Shadow Frame */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-2 rounded-[20px] bg-gradient-to-br from-[#2B1B13] via-[#1B100B] to-[#23150E] border border-[#D4AF6A]/45 shadow-[0_24px_50px_-16px_rgba(22,12,7,0.58)]"
+            className="pointer-events-none absolute -inset-1.5 rounded-[16px] bg-gradient-to-br from-[#EFEAE2] via-[#E5DDD2] to-[#DCD3C7] border border-[#CEC3B4] shadow-[0_22px_46px_-16px_rgba(22,12,7,0.42)]"
           />
 
           {/* Dynamic Right Paper Edge Stack Effect on Mobile (shrinks naturally as you progress) */}

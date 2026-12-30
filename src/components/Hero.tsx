@@ -51,7 +51,8 @@ export const Hero: React.FC = () => {
   const scrollToMenu = () => {
     const el = document.querySelector('#menu');
     if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 84;
+      const navOffset = window.innerWidth >= 1024 ? 100 : 84;
+      const top = el.getBoundingClientRect().top + window.scrollY - navOffset;
       window.scrollTo({ top, behavior: 'smooth' });
     }
   };
@@ -100,7 +101,7 @@ export const Hero: React.FC = () => {
       />
 
       {/* Overlaid Foreground Title, Tagline, CTAs & Café Facts */}
-      <div className="relative z-10 h-full w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 pt-8 pb-7 sm:pb-9 lg:pb-11 flex flex-col justify-end">
+      <div className="relative z-10 h-full w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 pt-8 pb-7 sm:pb-9 md:pt-12 md:pb-8 lg:pt-16 lg:pb-10 xl:pt-20 xl:pb-11 flex flex-col justify-end md:justify-between">
         <motion.div
           style={
             prefersReduced
@@ -111,13 +112,13 @@ export const Hero: React.FC = () => {
                   scale: foregroundScale,
                   opacity: foregroundOpacity,
                   transformStyle: 'preserve-3d',
-                  transformOrigin: '50% 80%',
+                  transformOrigin: '50% 60%',
                   willChange: 'transform, opacity',
                 }
           }
-          className="w-full"
+          className="w-full h-full flex flex-col justify-end md:justify-between"
         >
-          <div className="max-w-xl text-start space-y-2.5 sm:space-y-3.5">
+          <div className="max-w-xl text-start space-y-2.5 sm:space-y-3.5 md:mt-2 lg:mt-4">
             <p className="text-[11px] sm:text-xs font-semibold tracking-wide text-[#E8CF9C] drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
               <span>{t.hero.eyebrow}</span>
               <span className="mx-2 text-[#C26A3E]" aria-hidden="true">

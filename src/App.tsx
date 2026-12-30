@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, lazy, Suspense } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -8,8 +8,11 @@ import { ReviewsSection } from './components/ReviewsSection';
 import { LocationContact } from './components/LocationContact';
 import { Footer } from './components/Footer';
 import { ItemDetailModal } from './components/ItemDetailModal';
-import { AdminDashboard } from './components/AdminDashboard';
 import { CafeReloadOverlay, PullToRefreshCafe } from './components/CafeReloadLoader';
+
+const AdminDashboard = lazy(() =>
+  import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
+);
 
 const AppContent: React.FC = () => {
   const { currentView, setCurrentView, isLoading, refreshAllData } = useApp();
@@ -68,7 +71,9 @@ const AppContent: React.FC = () => {
     return (
       <>
         <CafeReloadOverlay visible={showReloadSplash} />
-        <AdminDashboard />
+        <Suspense fallback={<CafeReloadOverlay visible />}>
+          <AdminDashboard />
+        </Suspense>
       </>
     );
   }
