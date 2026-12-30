@@ -9,7 +9,6 @@ import {
 } from '../types';
 import { uploadAndProcessPhoto } from '../services/imageHelper';
 import { isCloudinaryConfigured } from '../services/cloudinary';
-import { isFirebaseConfigured } from '../services/firebase';
 import {
   Lock,
   LogOut,
@@ -257,7 +256,7 @@ export const AdminDashboard: React.FC = () => {
             category: (galleryForm.category as any) || 'Brunch',
             imageUrl: result.url,
             cloudinaryPublicId: result.publicId,
-            altText: `Atmosphere photograph of Yours Brunch and Cafe in Salé El Jadida`,
+            altText: `Atmosphere photograph of Yours Brunch and Cafe in Sala El Jadida`,
             order: gallery.length + i + 1,
           };
           await saveGalleryItem(newPhoto);
@@ -316,7 +315,7 @@ export const AdminDashboard: React.FC = () => {
       title: galleryForm.title || 'Yours Brunch Atmosphere',
       category: (galleryForm.category as any) || 'Brunch',
       imageUrl: galleryForm.imageUrl,
-      altText: galleryForm.altText || 'Atmosphere photograph at Yours Brunch and Cafe in Salé El Jadida',
+      altText: galleryForm.altText || 'Atmosphere photograph at Yours Brunch and Cafe in Sala El Jadida',
       order: gallery.length + 1,
     };
 
@@ -440,15 +439,6 @@ export const AdminDashboard: React.FC = () => {
               <div className="flex items-center gap-2">
                 <span className="font-serif font-bold text-base sm:text-lg text-[#2B1E16]">
                   Yours Brunch & Cafe Admin
-                </span>
-                <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                    isFirebaseConfigured
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : 'bg-amber-100 text-amber-800'
-                  }`}
-                >
-                  {isFirebaseConfigured ? 'Firestore Connected' : 'Ready'}
                 </span>
               </div>
               <p className="text-[11px] text-stone-500">
@@ -1127,38 +1117,18 @@ export const AdminDashboard: React.FC = () => {
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E8D5C4] shadow-xs space-y-6">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#C59B6D]">
-                  Production Deployment & Cloud Integrations
+                  Production Deployment & Image Hosting
                 </span>
                 <h3 className="font-serif text-2xl font-bold text-[#2B1E16] mt-1">
-                  Connecting Firebase, Cloudinary & Vercel
+                  Connecting Cloudinary & Vercel
                 </h3>
                 <p className="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">
-                  This demo website is already equipped with complete architectures for Firebase Firestore, Firebase Authentication, Cloudinary image hosting, and Vercel hosting.
+                  This website runs with instant local storage persistence and optional Cloudinary image hosting for Vercel deployment.
                 </p>
               </div>
 
               {/* Status Checklist */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E8D5C4]">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#2B1E16]">Cloud Firestore & Auth</span>
-                    <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        isFirebaseConfigured
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-amber-100 text-amber-800'
-                      }`}
-                    >
-                      {isFirebaseConfigured ? 'Active' : 'Offline Seed Active'}
-                    </span>
-                  </div>
-                  <p className="text-xs text-stone-500 mt-2">
-                    {isFirebaseConfigured
-                      ? 'Live database connected.'
-                      : 'Running in demo mode. Add your Firebase keys in .env or Vercel environment variables to persist in Google Cloud Firestore.'}
-                  </p>
-                </div>
-
+              <div className="grid grid-cols-1 gap-4">
                 <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E8D5C4]">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[#2B1E16]">Cloudinary Uploads</span>
@@ -1190,7 +1160,7 @@ export const AdminDashboard: React.FC = () => {
                   <li>Push this repository to GitHub or GitLab.</li>
                   <li>Go to <strong>vercel.com</strong> and click <strong>Add New Project</strong>.</li>
                   <li>Import your repository. The included <code>vercel.json</code> will automatically configure SPA routing.</li>
-                  <li>Add your environment variables in the Vercel project settings (Environment Variables tab).</li>
+                  <li>Add your optional Cloudinary variables in Vercel project settings if desired.</li>
                   <li>Click <strong>Deploy</strong>. Your production site is ready in seconds!</li>
                 </ol>
               </div>
@@ -1202,14 +1172,7 @@ export const AdminDashboard: React.FC = () => {
                   <span>Environment Variables Template (.env)</span>
                 </h4>
                 <div className="bg-[#2B1E16] text-[#F5EFEB] p-4 rounded-2xl font-mono text-xs overflow-x-auto space-y-1">
-                  <p className="text-stone-400"># Firebase Config</p>
-                  <p>VITE_FIREBASE_API_KEY="AIzaSy..."</p>
-                  <p>VITE_FIREBASE_AUTH_DOMAIN="ours-brunch.firebaseapp.com"</p>
-                  <p>VITE_FIREBASE_PROJECT_ID="ours-brunch"</p>
-                  <p>VITE_FIREBASE_STORAGE_BUCKET="ours-brunch.appspot.com"</p>
-                  <p>VITE_FIREBASE_MESSAGING_SENDER_ID="123456789"</p>
-                  <p>VITE_FIREBASE_APP_ID="1:123456789:web:abcdef"</p>
-                  <p className="text-stone-400 pt-2"># Cloudinary Config</p>
+                  <p className="text-stone-400"># Cloudinary Config (Optional)</p>
                   <p>VITE_CLOUDINARY_CLOUD_NAME="your_cloud_name"</p>
                   <p>VITE_CLOUDINARY_UPLOAD_PRESET="ours_preset"</p>
                 </div>

@@ -19,10 +19,7 @@ import {
   fetchGalleryImages,
   saveGalleryImage,
   deleteGalleryImage,
-  isFirebaseConfigured,
-  auth,
-} from '../services/firebase';
-import { onAuthStateChanged, signInWithEmailAndPassword, signOut as fbSignOut, User } from 'firebase/auth';
+} from '../services/storage';
 import { Language, TRANSLATIONS, TranslationDictionary } from '../i18n/translations';
 
 interface AppContextType {
@@ -57,7 +54,7 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
-const DEMO_ADMIN_KEY = 'yours_brunch_admin_session';
+const ADMIN_SESSION_KEY = 'yours_brunch_admin_session';
 const LANGUAGE_KEY = 'yours_brunch_language';
 
 export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
@@ -132,26 +129,12 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     }
   };
 
-  // Auth observer
+  // Restore local admin session
   useEffect(() => {
-    // Check local session first
-    const demoSession = localStorage.getItem(DEMO_ADMIN_KEY);
-    if (demoSession) {
+    const savedSession = localStorage.getItem(ADMIN_SESSION_KEY);
+    if (savedSession) {
       setIsAdminLoggedIn(true);
-      setAdminUserEmail(demoSession);
-    }
-
-    if (auth) {
-      const unsub = onAuthStateChanged(auth, (user) => {
-        if (user) {
-          setIsAdminLoggedIn(true);
-          setAdminUserEmail(user.email);
-        } else if (!demoSession) {
-          setIsAdminLoggedIn(false);
-          setAdminUserEmail(null);
-        }
-      });
-      return () => unsub();
+      setAdminUserEmail(savedSession);
     }
   }, []);
 
@@ -186,7 +169,6 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     const inputEmail = email?.trim() || '';
     const normalized = inputEmail.toLowerCase();
 
-    // Direct entry with user's requested email: dragonball86@gmail.com (or dragonballsam86@gmail.com)
     if (
       normalized === 'dragonball86@gmail.com' ||
       normalized === 'dragonballsam86@gmail.com' ||
@@ -195,37 +177,14 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     ) {
       setIsAdminLoggedIn(true);
       setAdminUserEmail(inputEmail);
-      localStorage.setItem(DEMO_ADMIN_KEY, inputEmail);
+      localStorage.setItem(ADMIN_SESSION_KEY, inputEmail);
       return { success: true };
     }
 
-    // If Firebase Auth is configured and active
-    if (auth && isFirebaseConfigured && pass) {
-      try {
-        const userCred = await signInWithEmailAndPassword(auth, inputEmail, pass);
-        setIsAdminLoggedIn(true);
-        setAdminUserEmail(userCred.user.email);
-        localStorage.setItem(DEMO_ADMIN_KEY, userCred.user.email || inputEmail);
-        return { success: true };
-      } catch (err: unknown) {
-        if (pass === 'yoursbrunch2026' || pass === 'oursbrunch2026' || pass === 'admin123') {
-          setIsAdminLoggedIn(true);
-          setAdminUserEmail(inputEmail || 'dragonball86@gmail.com');
-          localStorage.setItem(DEMO_ADMIN_KEY, inputEmail || 'dragonball86@gmail.com');
-          return { success: true };
-        }
-        return {
-          success: false,
-          error: err instanceof Error ? err.message : 'Invalid credentials. You can enter dragonball86@gmail.com to sign in directly.',
-        };
-      }
-    }
-
-    // Passcode fallback or demo pass
     if (pass === 'yoursbrunch2026' || pass === 'oursbrunch2026' || pass === 'admin123' || pass === 'admin') {
       setIsAdminLoggedIn(true);
       setAdminUserEmail(inputEmail || 'dragonball86@gmail.com');
-      localStorage.setItem(DEMO_ADMIN_KEY, inputEmail || 'dragonball86@gmail.com');
+      localStorage.setItem(ADMIN_SESSION_KEY, inputEmail || 'dragonball86@gmail.com');
       return { success: true };
     }
 
@@ -236,14 +195,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   };
 
   const logoutAdmin = async () => {
-    if (auth) {
-      try {
-        await fbSignOut(auth);
-      } catch (e) {
-        console.warn(e);
-      }
-    }
-    localStorage.removeItem(DEMO_ADMIN_KEY);
+    localStorage.removeItem(ADMIN_SESSION_KEY);
     setIsAdminLoggedIn(false);
     setAdminUserEmail(null);
   };

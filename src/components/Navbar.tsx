@@ -67,7 +67,7 @@ export const Navbar: React.FC = () => {
   const phone = businessSettings.telephone || '+212 537-536666';
   const cleanPhone = phone.replace(/[^0-9+]/g, '');
   const closingTime = businessSettings.closingTime || '11:00 PM';
-  const plusCode = businessSettings.plusCode || 'X7X8+FF, Salé El Jadida, Morocco';
+  const plusCode = businessSettings.plusCode || 'X7X8+FF, Sala El Jadida, Morocco';
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();

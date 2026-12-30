@@ -37,8 +37,8 @@ export const SITE_PHOTO_SLOTS = {
 export const INITIAL_BUSINESS_SETTINGS: BusinessSettings = {
   name: 'Yours Brunch',
   category: 'Café & Brunch Restaurant',
-  address: 'Salé El Jadida, Morocco',
-  plusCode: 'X7X8+FF, Salé El Jadida, Morocco',
+  address: 'Sala El Jadida, Morocco',
+  plusCode: 'X7X8+FF, Sala El Jadida, Morocco',
   telephone: '+212 537-536666',
   rating: 3.7,
   reviewCount: 122,
@@ -57,9 +57,9 @@ export const INITIAL_BUSINESS_SETTINGS: BusinessSettings = {
 export const INITIAL_WEBSITE_SETTINGS: WebsiteSettings = {
   heroHeadline: 'Yours Brunch',
   heroSubheadline:
-    'Artisanal coffee, sizzling Moroccan M9ila skillets, and unhurried mornings in Salé El Jadida.',
+    'Artisanal coffee, sizzling Moroccan M9ila skillets, and unhurried mornings in Sala El Jadida.',
   isPublished: true,
-  announcement: 'Yours Brunch · Salé El Jadida · Open Daily until 11:00 PM',
+  announcement: 'Yours Brunch · Sala El Jadida · Open Daily until 11:00 PM',
   updatedAt: new Date().toISOString(),
 };
 

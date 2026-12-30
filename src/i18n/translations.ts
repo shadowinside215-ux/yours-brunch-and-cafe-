@@ -130,14 +130,14 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     },
     hero: {
       eyebrow: 'Café & Brunch Restaurant',
-      city: 'Salé El Jadida, Morocco',
+      city: 'Sala El Jadida, Morocco',
       tagline: 'Warm espresso, sizzling Moroccan skillets & unhurried mornings.',
       subtitle:
         'An upscale neighborhood café and brunch house crafted for velvety lattes, hearty breakfasts, and signature M9ila plates served indoors or on our sunlit terrace.',
       viewMenu: 'Open Menu',
       openMaps: 'Get Directions',
       hoursShort: 'Open daily until',
-      addressShort: 'Salé El Jadida · X7X8+FF',
+      addressShort: 'Sala El Jadida · X7X8+FF',
       ratingShort: 'Google Rating',
       reviewsWord: 'reviews',
     },
@@ -154,10 +154,10 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       pageLabel: 'Page',
       closeMenu: 'Close Menu',
       openMenu: 'Open Menu',
-      coverSubtitle: 'Café & Brunch Restaurant · Salé El Jadida',
+      coverSubtitle: 'Café & Brunch Restaurant · Sala El Jadida',
       openCoverHint: 'Click or drag corner to open',
       backCoverTitle: 'Thank You for Visiting',
-      backCoverSubtitle: 'Open daily until 11:00 PM · X7X8+FF, Salé El Jadida',
+      backCoverSubtitle: 'Open daily until 11:00 PM · X7X8+FF, Sala El Jadida',
       reopenCoverHint: 'Click or drag to reopen menu',
       welcomeTitle: 'Welcome to Our Table',
       welcomeNote:
@@ -195,7 +195,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       intro:
         'From the first pull of espresso at sunrise to late-evening conversations over warm skillets, Yours Brunch pairs tactile warmth with genuine Moroccan hospitality.',
       philosophyQuote:
-        '“Brunch is more than a meal. It is time to slow down, catch up with friends, enjoy a comforting coffee, and savor something freshly prepared in Salé El Jadida.”',
+        '“Brunch is more than a meal. It is time to slow down, catch up with friends, enjoy a comforting coffee, and savor something freshly prepared in Sala El Jadida.”',
       categoryLabel: 'Concept',
       locationLabel: 'Address',
       scheduleLabel: 'Hours',
@@ -231,7 +231,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     reviews: {
       label: 'Guest Impressions',
       basedOnPrefix: 'Based on',
-      basedOnSuffix: 'published Google reviews in Salé El Jadida.',
+      basedOnSuffix: 'published Google reviews in Sala El Jadida.',
       readAllPrefix: 'Read all',
       readAllSuffix: 'reviews on Google Maps',
       quote:
@@ -248,7 +248,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     },
     contact: {
       label: 'Visit & Contact',
-      title: 'Find Us in Salé El Jadida',
+      title: 'Find Us in Sala El Jadida',
       subtitle:
         'Stop by for your morning espresso, a leisurely brunch with friends, or an evening plate on our terrace.',
       infoTitle: 'Hours & Location',
@@ -289,14 +289,14 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     },
     hero: {
       eyebrow: 'Café & Restaurant Brunch',
-      city: 'Salé El Jadida, Maroc',
+      city: 'Sala El Jadida, Maroc',
       tagline: 'Espresso velouté, poêlées marocaines & matins sans hâte.',
       subtitle:
         'Un café-restaurant chaleureux pensé pour des lattes crémeux, des petits-déjeuners généreux et nos M9ila signatures servis en salle ou en terrasse.',
       viewMenu: 'Ouvrir le Menu',
       openMaps: 'Itinéraire',
       hoursShort: 'Ouvert tous les jours jusqu’à',
-      addressShort: 'Salé El Jadida · X7X8+FF',
+      addressShort: 'Sala El Jadida · X7X8+FF',
       ratingShort: 'Note Google',
       reviewsWord: 'avis',
     },
@@ -313,10 +313,10 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       pageLabel: 'Page',
       closeMenu: 'Fermer le menu',
       openMenu: 'Ouvrir le menu',
-      coverSubtitle: 'Café & Restaurant Brunch · Salé El Jadida',
+      coverSubtitle: 'Café & Restaurant Brunch · Sala El Jadida',
       openCoverHint: 'Cliquez ou glissez le coin pour ouvrir',
       backCoverTitle: 'Merci de Votre Visite',
-      backCoverSubtitle: 'Ouvert tous les jours jusqu’à 23h00 · X7X8+FF, Salé El Jadida',
+      backCoverSubtitle: 'Ouvert tous les jours jusqu’à 23h00 · X7X8+FF, Sala El Jadida',
       reopenCoverHint: 'Cliquez ou glissez pour rouvrir le menu',
       welcomeTitle: 'Bienvenue à Notre Table',
       welcomeNote:
@@ -354,7 +354,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       intro:
         'Du premier espresso du matin aux discussions du soir autour de nos poêlées chaudes, Yours Brunch marie élégance chaleureuse et hospitalité marocaine sincère.',
       philosophyQuote:
-        '« Le brunch est plus qu’un repas. C’est un moment pour ralentir, retrouver ses amis, savourer un café réconfortant et déguster des plats préparés à la minute à Salé El Jadida. »',
+        '« Le brunch est plus qu’un repas. C’est un moment pour ralentir, retrouver ses amis, savourer un café réconfortant et déguster des plats préparés à la minute à Sala El Jadida. »',
       categoryLabel: 'Concept',
       locationLabel: 'Adresse',
       scheduleLabel: 'Horaires',
@@ -390,7 +390,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     reviews: {
       label: 'Impressions Clients',
       basedOnPrefix: 'Basé sur',
-      basedOnSuffix: 'avis Google publiés à Salé El Jadida.',
+      basedOnSuffix: 'avis Google publiés à Sala El Jadida.',
       readAllPrefix: 'Lire les',
       readAllSuffix: 'avis sur Google Maps',
       quote:
@@ -407,7 +407,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     },
     contact: {
       label: 'Visite & Contact',
-      title: 'Nous Trouver à Salé El Jadida',
+      title: 'Nous Trouver à Sala El Jadida',
       subtitle:
         'Rejoignez-nous pour votre espresso matinal, un brunch convivial entre amis ou un repas en soirée.',
       infoTitle: 'Horaires & Adresse',

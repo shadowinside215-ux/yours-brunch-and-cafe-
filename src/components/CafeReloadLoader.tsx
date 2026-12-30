@@ -218,7 +218,7 @@ export const CafeReloadOverlay: React.FC<CafeReloadOverlayProps> = ({ visible })
               Yours <span className="italic font-normal text-[#E8CF9C]">Brunch</span>
             </p>
             <p className="mt-1.5 text-xs tracking-wide text-[#CFC2B2]">
-              Salé El Jadida · Morocco
+              Sala El Jadida · Morocco
             </p>
 
             {/* Thin brass brewing bar */}

@@ -55,7 +55,7 @@ export const Footer: React.FC = () => {
               Yours Brunch
             </p>
             <p className="text-xs text-[#BFAEA0] mt-1">
-              <span dir="ltr">{businessSettings.plusCode || 'X7X8+FF, Salé El Jadida, Morocco'}</span>
+              <span dir="ltr">{businessSettings.plusCode || 'X7X8+FF, Sala El Jadida, Morocco'}</span>
               {' · '}
               {t.footer.openDailyUntil}{' '}
               <span dir="ltr">{closingTime}</span>

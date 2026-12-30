@@ -94,7 +94,7 @@ export const AboutSection: React.FC = () => {
                   <div className="py-3.5 flex items-center justify-between gap-4">
                     <span className="text-[#BFAEA0]">{t.about.locationLabel}</span>
                     <span dir="ltr" className="font-medium text-[#FAF4EB]">
-                      Salé El Jadida · X7X8+FF
+                      Sala El Jadida · X7X8+FF
                     </span>
                   </div>
                   <div className="py-3.5 flex items-center justify-between gap-4">

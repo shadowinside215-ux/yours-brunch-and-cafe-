@@ -263,7 +263,7 @@ const PageFaceView: React.FC<{
       <LeatherCoverSurface side={side === 'single' ? 'mobile' : 'front'}>
         <div className="flex items-center gap-2.5 text-[10px] sm:text-[11px] font-semibold tracking-[0.26em] uppercase text-[#E8CF9C]/85">
           <span className="h-[1px] w-7 bg-[#D4AF6A]/60" />
-          <span>Salé El Jadida</span>
+          <span>Sala El Jadida</span>
           <span className="h-[1px] w-7 bg-[#D4AF6A]/60" />
         </div>
 
@@ -470,7 +470,7 @@ const PageFaceView: React.FC<{
           </div>
 
           <div className="relative z-10 pt-2.5 border-t border-[#E6D9C4] flex items-center justify-between text-[11px] font-medium text-[#8C7765]">
-            <span>Salé El Jadida · Morocco</span>
+            <span>Sala El Jadida · Morocco</span>
             <span dir="ltr" className="tabular-nums">
               {business.closingTime}
             </span>
@@ -509,7 +509,7 @@ const PageFaceView: React.FC<{
           </div>
 
           <div className="relative z-10 pt-2.5 border-t border-[#E6D9C4] flex items-center justify-between text-[11px] font-medium text-[#8C7765]">
-            <span>Yours Brunch · Salé El Jadida</span>
+            <span>Yours Brunch · Sala El Jadida</span>
             <span>Fin</span>
           </div>
         </>
@@ -604,7 +604,7 @@ const PageFaceView: React.FC<{
 
           {/* Printed Page Footer */}
           <div className="relative z-10 mt-3 pt-2.5 border-t border-[#E6D9C4] flex items-center justify-between text-[11px] font-medium text-[#8C7765] tabular-nums shrink-0">
-            <span>Yours Brunch · Salé El Jadida</span>
+            <span>Yours Brunch · Sala El Jadida</span>
             <span>
               {t.menu.pageLabel} {String(face.pageNumber).padStart(2, '0')}
             </span>

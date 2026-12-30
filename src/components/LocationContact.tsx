@@ -8,7 +8,7 @@ export const LocationContact: React.FC = () => {
 
   const phone = businessSettings.telephone || '+212 537-536666';
   const cleanPhone = phone.replace(/[^0-9+]/g, '');
-  const plusCode = businessSettings.plusCode || 'X7X8+FF, Salé El Jadida, Morocco';
+  const plusCode = businessSettings.plusCode || 'X7X8+FF, Sala El Jadida, Morocco';
   const closingTime = businessSettings.closingTime || '11:00 PM';
   const mapsUrl =
     businessSettings.mapsUrl ||
@@ -152,7 +152,7 @@ export const LocationContact: React.FC = () => {
               <div className="glass-espresso rounded-2xl overflow-hidden h-full min-h-[380px] lg:min-h-[460px] flex flex-col">
                 <div className="px-5 py-3.5 bg-[#160E0A]/90 border-b border-[#D4AF6A]/20 flex items-center justify-between gap-4 text-start">
                   <span dir="ltr" className="text-xs font-medium text-[#FAF4EB] truncate">
-                    Yours Brunch · Salé El Jadida (X7X8+FF)
+                    Yours Brunch · Sala El Jadida (X7X8+FF)
                   </span>
                   <a
                     href={mapsUrl}
@@ -167,7 +167,7 @@ export const LocationContact: React.FC = () => {
 
                 <div className="relative flex-1 min-h-[340px]">
                   <iframe
-                    title="Yours Brunch Salé El Jadida Map"
+                    title="Yours Brunch Sala El Jadida Map"
                     src="https://www.openstreetmap.org/export/embed.html?bbox=-6.8350%2C34.0200%2C-6.7950%2C34.0450&amp;layer=mapnik&amp;marker=34.0333%2C-6.8166"
                     className="w-full h-full min-h-[340px] border-0"
                     loading="lazy"
