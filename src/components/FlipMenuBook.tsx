@@ -18,17 +18,6 @@ export interface FrontCoverPageData {
   id: 'front-cover';
 }
 
-export interface WelcomePageData {
-  kind: 'welcome';
-  id: 'welcome';
-  chapters: Array<{
-    categoryId: string;
-    name: string;
-    count: number;
-    firstPageNumber: number;
-  }>;
-}
-
 export interface ColophonPageData {
   kind: 'colophon';
   id: 'colophon';
@@ -41,7 +30,6 @@ export interface BackCoverPageData {
 
 export type BookFace =
   | FrontCoverPageData
-  | WelcomePageData
   | MenuPageData
   | ColophonPageData
   | BackCoverPageData;
@@ -423,16 +411,6 @@ const PageFaceView: React.FC<{
     );
   }
 
-  /* ---- INSIDE FRONT COVER (Exact Bilingual English + Moroccan Darija Welcome Page) ---- */
-  if (face.kind === 'welcome') {
-    const logoSrc = business.logoUrl || '/yours-logo.png';
-    return (
-      <StationeryCoverSurface side={side === 'single' ? 'mobile' : 'back'}>
-        <WelcomeLetterContent logoSrc={logoSrc} brandName={business.name} />
-      </StationeryCoverSurface>
-    );
-  }
-
   /* ---- BACK COVER (Exact Bilingual Welcome Cover + Subtle Reopen Button) ---- */
   if (face.kind === 'back-cover') {
     const logoSrc = business.logoUrl || '/yours-logo.png';
@@ -723,37 +701,30 @@ export const FlipMenuBook: React.FC<FlipMenuBookProps> = ({
     [categories, menuItems, t.menu.categoryNames, isDesktop]
   );
 
-  // Table of contents metadata for Welcome page
-  const chapters = useMemo(() => {
-    const seen = new Set<string>();
-    const list: WelcomePageData['chapters'] = [];
-    for (const p of menuPages) {
-      if (seen.has(p.category.id)) continue;
-      seen.add(p.category.id);
-      const count = menuItems.filter((item) => item.category === p.category.id).length;
-      list.push({
-        categoryId: p.category.id,
-        name: p.categoryDisplayName,
-        count,
-        firstPageNumber: p.pageNumber,
-      });
-    }
-    return list;
-  }, [menuPages, menuItems]);
-
-  // Build physical double-sided Desktop Leaves
+  // Build physical double-sided Desktop Leaves (Front Cover -> straight into Menu Pages -> Back Cover)
   const desktopLeaves = useMemo<PhysicalLeaf[]>(() => {
     const leaves: PhysicalLeaf[] = [];
-    // Leaf 0: Front Cover (front) & Welcome/Contents (back)
+    if (menuPages.length === 0) {
+      leaves.push({
+        index: 0,
+        front: { kind: 'front-cover', id: 'front-cover' },
+        back: { kind: 'back-cover', id: 'back-cover' },
+        isCoverFront: true,
+        isCoverBack: true,
+      });
+      return leaves;
+    }
+
+    // Leaf 0: Front Cover (front) & First Menu Page (back — visible immediately on left when opened)
     leaves.push({
       index: 0,
       front: { kind: 'front-cover', id: 'front-cover' },
-      back: { kind: 'welcome', id: 'welcome', chapters },
+      back: menuPages[0],
       isCoverFront: true,
     });
 
-    // Pair menu pages onto front (right) and back (left) of interior sheets
-    let cursor = 0;
+    // Pair remaining menu pages onto front (right) and back (left) of interior sheets
+    let cursor = 1;
     while (cursor < menuPages.length) {
       const frontPage = menuPages[cursor];
       const backPage = menuPages[cursor + 1];
@@ -766,7 +737,7 @@ export const FlipMenuBook: React.FC<FlipMenuBookProps> = ({
         });
         cursor += 2;
       } else {
-        // Odd final menu page pairs directly with the Back Hardcover!
+        // Final menu page sits on the right facing the back cover leaf's reverse side
         leaves.push({
           index: leaves.length,
           front: frontPage,
@@ -778,7 +749,7 @@ export const FlipMenuBook: React.FC<FlipMenuBookProps> = ({
       }
     }
 
-    // Even menu pages -> add final Colophon (front) + Back Hardcover (back) leaf
+    // Paired evenly -> add final Colophon (front) + Back Cover (back) leaf
     leaves.push({
       index: leaves.length,
       front: { kind: 'colophon', id: 'colophon' },
@@ -787,17 +758,16 @@ export const FlipMenuBook: React.FC<FlipMenuBookProps> = ({
     });
 
     return leaves;
-  }, [menuPages, chapters]);
+  }, [menuPages]);
 
-  // Build single-page stack for Mobile & Tablet
+  // Build single-page stack for Mobile & Tablet (Front Cover -> Menu Pages -> Back Cover)
   const mobilePages = useMemo<BookFace[]>(() => {
     return [
       { kind: 'front-cover', id: 'front-cover' },
-      { kind: 'welcome', id: 'welcome', chapters },
       ...menuPages,
       { kind: 'back-cover', id: 'back-cover' },
     ];
-  }, [chapters, menuPages]);
+  }, [menuPages]);
 
   const totalLeaves = desktopLeaves.length;
   const safeCurrentLeaf = Math.min(currentLeaf, totalLeaves);
@@ -964,8 +934,8 @@ export const FlipMenuBook: React.FC<FlipMenuBookProps> = ({
     (categoryId: string) => {
       setHoverCorner(null);
       if (isDesktop) {
-        // Find the first leaf where this category appears (either on front or back)
-        for (let i = 1; i < desktopLeaves.length; i++) {
+        // Find the first leaf where this category appears (including leaf 0 back which holds Page 1)
+        for (let i = 0; i < desktopLeaves.length; i++) {
           const leaf = desktopLeaves[i];
           if (leaf.front.kind === 'menu' && leaf.front.category.id === categoryId) {
             cascadeToDesktopLeaf(i);
@@ -1332,7 +1302,6 @@ export const FlipMenuBook: React.FC<FlipMenuBookProps> = ({
     const face = mobilePages[safeMobilePage];
     if (!face || face.kind === 'front-cover') return 'Yours Brunch Menu';
     if (face.kind === 'back-cover') return t.menu.backCoverTitle;
-    if (face.kind === 'welcome') return t.menu.contentsTitle;
     if (face.kind === 'menu') {
       return `${t.menu.pageLabel} ${face.pageNumber} / ${menuPages.length}`;
     }
@@ -1901,11 +1870,11 @@ export const FlipMenuBook: React.FC<FlipMenuBookProps> = ({
                       transform: 'rotateY(180deg) translateZ(0.4px)',
                       background:
                         face.kind === 'front-cover'
-                          ? 'linear-gradient(135deg, #2B1B13 0%, #1C110C 100%)'
+                          ? 'linear-gradient(135deg, #F5F1EA 0%, #EAE3DA 100%)'
                           : '#F5EFE3',
                       border:
                         face.kind === 'front-cover'
-                          ? '1px solid rgba(212,175,106,0.4)'
+                          ? '1px solid #D9D0C4'
                           : '1px solid #DFD0B9',
                       boxShadow: 'inset -24px 0 32px -18px rgba(34, 19, 10, 0.25)',
                     }}
