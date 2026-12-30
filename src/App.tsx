@@ -14,21 +14,28 @@ const AdminDashboard = lazy(() =>
   import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
 );
 
+const isBrowserReload = (): boolean => {
+  if (typeof performance === 'undefined') return false;
+  const navEntry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  return navEntry?.type === 'reload';
+};
+
 const AppContent: React.FC = () => {
   const { currentView, setCurrentView, isLoading, refreshAllData } = useApp();
-  const [showReloadSplash, setShowReloadSplash] = useState(true);
+  const [showReloadSplash, setShowReloadSplash] = useState<boolean>(() => isBrowserReload());
 
-  // Show the animated café reload icon smoothly on every page load/reload
+  // Dismiss the café reload overlay swiftly after an explicit reload or refresh finishes
   useEffect(() => {
     if (isLoading) {
       setShowReloadSplash(true);
       return;
     }
+    if (!showReloadSplash) return;
     const timer = window.setTimeout(() => {
       setShowReloadSplash(false);
-    }, 900);
+    }, 520);
     return () => window.clearTimeout(timer);
-  }, [isLoading]);
+  }, [isLoading, showReloadSplash]);
 
   // Show the café reload icon immediately when the visitor triggers browser reload (F5 / Cmd+R / beforeunload)
   useEffect(() => {

@@ -3,7 +3,9 @@ import { useApp } from '../context/AppContext';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'motion/react';
 
-const HERO_VIDEO_SRC = '/assets/aistudio/Nighttime_storefront_of_caf__37b2cd80_67d203c6.mp4';
+const HERO_VIDEO_SRC =
+  '/assets/aistudio/Camera_pushing_toward_caf__entrance_a2fa212a_1080p_a1fd9e01.mp4';
+const HERO_POSTER_SRC = '/assets/aistudio/hero_poster.jpg';
 
 export const Hero: React.FC = () => {
   const { businessSettings, t } = useApp();
@@ -11,16 +13,23 @@ export const Hero: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const prefersReduced = useReducedMotion();
 
-  useEffect(() => {
+  const startPlayback = () => {
     const vid = videoRef.current;
     if (!vid) return;
     vid.muted = true;
-    const playPromise = vid.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        // Autoplay fallback handled silently by browser policies
-      });
+    vid.defaultMuted = true;
+    if (vid.paused) {
+      const playPromise = vid.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Autoplay fallback handled silently by browser policies
+        });
+      }
     }
+  };
+
+  useEffect(() => {
+    startPlayback();
   }, []);
 
   const { scrollYProgress } = useScroll({
@@ -80,13 +89,17 @@ export const Hero: React.FC = () => {
         <video
           ref={videoRef}
           src={HERO_VIDEO_SRC}
+          poster={HERO_POSTER_SRC}
           autoPlay
           loop
           muted
           playsInline
           preload="auto"
-          aria-label="Yours Brunch café nighttime storefront in Sala El Jadida"
-          className="absolute inset-0 w-full h-full object-cover object-[64%_center] md:object-center block"
+          disablePictureInPicture
+          onLoadedData={startPlayback}
+          onCanPlay={startPlayback}
+          aria-label="Yours Brunch café entrance in Sala El Jadida"
+          className="absolute inset-0 w-full h-full object-cover object-[51%_center] md:object-center block"
         />
       </motion.div>
 

@@ -7,6 +7,11 @@ import {
   GalleryImage,
 } from '../types';
 import {
+  getBusinessSettingsSync,
+  getWebsiteSettingsSync,
+  getCategoriesSync,
+  getMenuItemsSync,
+  getGalleryImagesSync,
   fetchBusinessSettings,
   saveBusinessSettings,
   fetchWebsiteSettings,
@@ -58,12 +63,12 @@ const ADMIN_SESSION_KEY = 'yours_brunch_admin_session';
 const LANGUAGE_KEY = 'yours_brunch_language';
 
 export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [businessSettings, setBusinessSettings] = useState<BusinessSettings | null>(null);
-  const [websiteSettings, setWebsiteSettings] = useState<WebsiteSettings | null>(null);
-  const [categories, setCategories] = useState<MenuCategory[]>([]);
-  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
-  const [gallery, setGallery] = useState<GalleryImage[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [businessSettings, setBusinessSettings] = useState<BusinessSettings>(() => getBusinessSettingsSync());
+  const [websiteSettings, setWebsiteSettings] = useState<WebsiteSettings>(() => getWebsiteSettingsSync());
+  const [categories, setCategories] = useState<MenuCategory[]>(() => getCategoriesSync());
+  const [menuItems, setMenuItems] = useState<MenuItem[]>(() => getMenuItemsSync());
+  const [gallery, setGallery] = useState<GalleryImage[]>(() => getGalleryImagesSync());
+  const [isLoading, setIsLoading] = useState(false);
 
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
   const [adminUserEmail, setAdminUserEmail] = useState<string | null>(null);
@@ -160,10 +165,6 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       setIsLoading(false);
     }
   };
-
-  useEffect(() => {
-    refreshAllData();
-  }, []);
 
   const loginAdmin = async (pass: string, email?: string): Promise<{ success: boolean; error?: string }> => {
     const inputEmail = email?.trim() || '';
